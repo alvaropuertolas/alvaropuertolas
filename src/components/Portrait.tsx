@@ -1,0 +1,111 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import helvetiker from '@/assets/fonts/helvetiker_bold.typeface.json';
+
+// El ® de la marca en 3D, metálico: gira solo, se inclina hacia el ratón y acelera al pasar por encima.
+export default function Portrait() {
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = box.current!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    el.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; // luz de estudio para los reflejos
+    scene.environment = env;
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 20);
+    camera.position.z = 6;
+
+    const font = new FontLoader().parse(helvetiker as never);
+    const geometry = new TextGeometry('®', {
+      font,
+      size: 2,
+      depth: 0.35,
+      curveSegments: 24,
+      bevelEnabled: true,
+      bevelThickness: 0.04,
+      bevelSize: 0.03,
+      bevelSegments: 6,
+    });
+    geometry.center();
+    geometry.computeBoundingBox();
+    const markH = geometry.boundingBox!.max.y - geometry.boundingBox!.min.y;
+    const markW = geometry.boundingBox!.max.x - geometry.boundingBox!.min.x;
+    const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.18, clearcoat: 1 });
+    const mark = new THREE.Mesh(geometry, material);
+    scene.add(mark);
+
+    const resize = () => {
+      const { width, height } = el.getBoundingClientRect();
+      renderer.setSize(width, height);
+      camera.aspect = width / height;
+      // El ® ocupa el 80 % de la caja, centrado.
+      const viewH = Math.max(markH, markW / camera.aspect) / 0.8; // que tampoco se corte de ancho
+      camera.position.z = viewH / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      camera.updateProjectionMatrix();
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(el);
+    resize();
+
+    const mouse = { x: 0, y: 0, inside: false };
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      mouse.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      mouse.inside = true;
+    };
+    const onLeave = () => (mouse.inside = false);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
+
+    let raf = 0;
+    let speed = 0.6;
+    let last = performance.now();
+    const start = last;
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!still) {
+        speed += ((mouse.inside ? 2.4 : 0.6) - speed) * 0.05; // acelera al pasar el ratón
+        mark.rotation.y += speed * dt;
+        mark.rotation.x += ((mouse.inside ? mouse.y * 0.5 : Math.sin(now / 1600) * 0.12) - mark.rotation.x) * 0.06;
+        // Entrada: crece desde nada con un pequeño rebote.
+        const t = Math.min(1, (now - start) / 1200);
+        mark.scale.setScalar(1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2);
+      }
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+      geometry.dispose();
+      material.dispose();
+      env.dispose();
+      pmrem.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, []);
+
+  return (
+    <figure className="portrait">
+      <div ref={box} className="portrait__frame" aria-hidden="true" />
+    </figure>
+  );
+}

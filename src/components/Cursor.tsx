@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 const ZOOM = 2.2;
-const PIECES = '.reel__item img, .fig img, .portrait__photo';
+const PIECES = '.reel__item img, .fig img';
 
 // Cursor: un punto que invierte el color; sobre una pieza se vuelve una lupa pequeña.
 export default function Cursor() {
@@ -33,7 +33,6 @@ export default function Cursor() {
         img = hit;
         el.style.backgroundImage = img ? `url("${img.currentSrc || img.src}")` : '';
         el.classList.toggle('is-lens', !!img);
-        el.classList.toggle('is-mono', img?.dataset.mono !== undefined); // data-mono: la lupa en blanco y negro
       }
       el.classList.toggle('is-link', !img && !!under?.closest('a, button'));
 
@@ -41,9 +40,8 @@ export default function Cursor() {
       if (img) {
         const r = img.getBoundingClientRect();
         const half = el.offsetWidth / 2;
-        const zoom = Number(img.dataset.zoom) || ZOOM; // data-zoom="1": la lupa deja ver lo de debajo sin ampliar
-        el.style.backgroundSize = `${r.width * zoom}px ${r.height * zoom}px`;
-        el.style.backgroundPosition = `${half - (cx - r.left) * zoom}px ${half - (cy - r.top) * zoom}px`;
+        el.style.backgroundSize = `${r.width * ZOOM}px ${r.height * ZOOM}px`;
+        el.style.backgroundPosition = `${half - (cx - r.left) * ZOOM}px ${half - (cy - r.top) * ZOOM}px`;
       }
       if (img || Math.abs(x - cx) + Math.abs(y - cy) > 0.1) frame = requestAnimationFrame(render);
     };

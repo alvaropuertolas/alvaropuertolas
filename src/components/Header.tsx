@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Glass } from 'glisse';
 import { site } from '@/data/site';
+import T from '@/components/T';
 
 // Glisse ya cambia el cristal entre claro y oscuro según el dispositivo.
 export default function Header() {
@@ -12,8 +13,12 @@ export default function Header() {
             {site.brand}
             <span className="reg">®</span>
           </Link>
-          <Link href="/sobre-mi">Sobre mí</Link>
-          <Link href="/contacto">Contacto</Link>
+          <Link href="/sobre-mi">
+            <T es="Sobre mí" en="About" />
+          </Link>
+          <Link href="/contacto">
+            <T es="Contacto" en="Contact" />
+          </Link>
         </nav>
       </Glass>
     </header>

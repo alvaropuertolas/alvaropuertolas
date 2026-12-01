@@ -12,13 +12,17 @@ const bricolage = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], vari
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' });
 
 export const metadata: Metadata = {
-  title: `${site.name} | ${site.role}`,
-  description: site.about,
+  title: `${site.name} | ${site.es.role}`,
+  description: site.es.about,
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="es" className={`${bricolage.variable} ${archivo.variable}`}>
+    <html lang="es" className={`${bricolage.variable} ${archivo.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Elige idioma con la lengua del navegador antes de pintar: castellano (y lenguas de España) o inglés */}
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=/^(es|ca|gl|eu)\\b/i.test(navigator.language)?'es':'en'` }} />
+      </head>
       <body>
         <a href="#contenido" className="skip-link">
           Saltar al contenido

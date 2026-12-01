@@ -3,38 +3,43 @@ import { site } from '@/data/site';
 import { makeInk } from '@/components/ink';
 import NoScroll from '@/components/NoScroll';
 import Link from 'next/link';
-import AsciiPortrait from '@/components/AsciiPortrait';
+import T from '@/components/T';
+import Portrait from '@/components/Portrait';
 import { projects, code } from '@/data/projects';
 
 export const metadata: Metadata = {
   title: `Sobre mí | ${site.name}`,
-  description: site.about,
+  description: site.es.about,
 };
 
-const list = new Intl.ListFormat('es', { type: 'conjunction' });
 const pad = (i: number) => String(i).padStart(2, '0');
 
 export default function AboutPage() {
   // Al entrar, las palabras se encienden una a una en orden de lectura.
-  const ink = makeInk();
+  const es = makeInk();
+  const en = makeInk();
 
   return (
     <main id="contenido" className="about">
       <NoScroll desktopOnly />
       <div className="about__intro">
-        <h1 className="about__hello">{ink(`Hola, soy ${site.name}, ${site.role.toLowerCase()}.`)}</h1>
+        <h1 className="about__hello"><T es={es(`Hola, soy ${site.name}, ${site.es.role.toLowerCase()}.`)} en={en(`Hi, I'm ${site.name}, ${site.en.role.toLowerCase()}.`)} /></h1>
       </div>
 
-      <p className="about__col">{ink(site.about)}</p>
       <p className="about__col">
-        {ink(`Acepto encargos de ${list.format(site.services).toLowerCase()}. Si tienes algo en mente, escríbeme a`)}{' '}
-        <a href={`mailto:${site.email}`}>{ink(site.email)}</a>.
+        <T es={es(site.es.about)} en={en(site.en.about)} />
+      </p>
+      <p className="about__col">
+        <T es={es(site.es.offer)} en={en(site.en.offer)} />{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
 
-      <AsciiPortrait />
+      <Portrait />
 
       <table className="about__index">
-        <caption className="sr-only">Índice de proyectos</caption>
+        <caption className="sr-only">
+          <T es="Índice de proyectos" en="Project index" />
+        </caption>
         <tbody>
           {projects.map((p, i) => (
             <tr key={p.slug}>

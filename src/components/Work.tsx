@@ -5,9 +5,11 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { projects } from '@/data/projects';
 import { site } from '@/data/site';
+import T from '@/components/T';
 
 const n = projects.length;
 let opened = false; // la entrada solo se ve al abrir la web, no al volver al inicio
+const INTRO = 2600; // ms de la vuelta de entrada: rápida, pero cada proyecto se llega a ver
 const RANGE = 3; // miniaturas visibles por encima y por debajo del proyecto activo
 const COPIES = Math.ceil(RANGE / n) + 1;
 // Cada proyecto se repite arriba y abajo para que el carrusel dé la vuelta sin saltos.
@@ -27,9 +29,9 @@ export default function Work() {
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ratios = projects.map((p) => p.images[0].src.width / p.images[0].src.height);
     let target = saved.current;
-    // Entrada: el carrusel da una vuelta entera deprisa y frena hasta el primer proyecto.
+    // Entrada: el carrusel recorre todos los proyectos a ritmo constante y se posa en el primero.
     let p = opened || !smooth ? target : target - n;
-    let ease = opened ? 0.12 : 0.05;
+    let introStart = 0;
     let start = p;
     let gesture = false;
     let frame = 0;
@@ -38,6 +40,7 @@ export default function Work() {
     let touchY = 0;
 
     const layout = () => {
+      if (!stage.current) return; // la página ya no está montada (se ha navegado a otra)
       const vw = innerWidth;
       const vh = innerHeight;
       const narrow = vw < 800;
@@ -68,7 +71,8 @@ export default function Work() {
       const offset = vh / 2 - (mids[a] + (mids[a + 1] - mids[a]) * f);
 
       boxes.forEach((b, s) => {
-        const el = items.current[s]!;
+        const el = items.current[s];
+        if (!el) return;
         const far = Math.abs(b.d) > RANGE + 0.5;
         el.style.visibility = far ? 'hidden' : '';
         if (far) return;
@@ -93,10 +97,16 @@ export default function Work() {
 
     const tick = () => {
       frame = 0;
-      p = smooth ? p + (target - p) * ease : target;
-      if (Math.abs(target - p) < 0.0005) {
-        p = target;
-        opened = true; // se marca al terminar: en desarrollo React monta el efecto dos veces
+      if (introStart) {
+        const t = Math.min(1, Math.max(0, (performance.now() - introStart) / INTRO));
+        p = target - n * (1 - t) ** 1.5; // sale con impulso (~0,25 s por proyecto) y frena suave al llegar a A Alcoi
+        if (t === 1) {
+          introStart = 0;
+          opened = true; // se marca al terminar: en desarrollo React monta el efecto dos veces
+        }
+      } else {
+        p = smooth ? p + (target - p) * 0.12 : target;
+        if (Math.abs(target - p) < 0.0005) p = target;
       }
       layout();
       if (p !== target) frame = requestAnimationFrame(tick);
@@ -107,7 +117,7 @@ export default function Work() {
 
     // Al soltar, encaja en un proyecto; un gesto corto ya basta para pasar al siguiente.
     const begin = () => {
-      ease = 0.12;
+      introStart = 0; // el primer gesto toma el control
       if (!gesture) {
         gesture = true;
         start = Math.round(target);
@@ -152,11 +162,13 @@ export default function Work() {
       ];
       if (!step) return;
       e.preventDefault();
+      introStart = 0;
       target = Math.round(target) + step;
       kick();
     };
     // Va al proyecto i por el camino más corto.
     go.current = (i) => {
+      introStart = 0;
       const cur = Math.round(target);
       let delta = mod(i - cur, n);
       if (delta > n / 2) delta -= n;
@@ -166,7 +178,9 @@ export default function Work() {
 
     layout();
     const spin = () => {
-      if (p !== target) frame = requestAnimationFrame(tick);
+      if (p === target) return;
+      introStart = performance.now() + 460; // la cortina (1 s, cubic-bezier(.7,0,.2,1)) va justo por la mitad a los 460 ms
+      frame = requestAnimationFrame(tick);
     };
     if (opened) spin();
     else addEventListener('intro-done', spin, { once: true }); // gira cuando sube la cortina de la entrada
@@ -197,7 +211,7 @@ export default function Work() {
     <section id="trabajo" className="reel">
       <div ref={stage} className="reel__stage">
         <h1 className="sr-only">
-          {site.name}, {site.role.toLowerCase()}: trabajo
+          {site.name}, {site.es.role.toLowerCase()}: trabajo
         </h1>
         <ul className="reel__list">
           {slots.map(({ i, k }, s) => {
@@ -227,7 +241,7 @@ export default function Work() {
 
         <div className="reel__meta reel__meta--l" aria-hidden="true" key={`l${active}`}>
           <span>{current.year}</span>
-          {current.type}
+          <T es={current.type} en={current.en.type} />
         </div>
         <div className="reel__meta reel__meta--r" aria-hidden="true" key={`r${active}`}>
           <span>

@@ -73,6 +73,12 @@ img {
   color: #fff;
 }
 
+/* Idioma: el script del layout pone <html lang>; se esconde el texto de la otra lengua */
+html[lang='es'] [lang='en'],
+html[lang='en'] [lang='es'] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -299,10 +305,10 @@ img {
   grid-column: 1 / span 8;
 }
 .about__hello {
-  max-width: 21ch;
+  max-width: 25ch;
   margin: 0;
-  font-size: clamp(2.25rem, min(5.4vw, 10svh), 6rem);
-  font-weight: 600;
+  font-size: clamp(2.25rem, min(5.8vw, 9.5svh), 7rem);
+  font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
@@ -321,33 +327,24 @@ img {
   margin-inline: auto;
 }
 
-/* Autorretrato en ASCII; la lupa del cursor deja ver la foto real */
+/* Retrato como hoja impresa en 3D (three.js) */
+/* Misma columna que el índice: el ® queda centrado sobre él */
 .portrait {
-  grid-column: 9 / -1;
+  grid-column: 10 / -1;
   grid-row: 1 / 3;
   min-height: 0;
   margin: calc(16px - clamp(40px, 6vw, 96px)) 0 0; /* sube hasta la altura de la pastilla */
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
 }
 .portrait__frame {
-  position: relative;
+  width: 100%;
+  height: 100%;
 }
-.portrait pre {
-  margin: 0;
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-  white-space: pre;
-}
-.portrait__photo {
-  opacity: 0; /* solo la ve la lupa */
+.portrait__frame canvas {
+  display: block;
 }
 .about__col {
   grid-row: 3;
+  align-self: end; /* su última línea, a la altura del último proyecto del índice */
   grid-column: span 4;
   max-width: 48ch;
   margin: 0;
@@ -359,6 +356,9 @@ img {
 }
 .about__col + .about__col {
   text-indent: 0;
+}
+.about__col:has(a) {
+  text-align: left; /* el email largo abre huecos si se justifica */
 }
 .about__index {
   grid-row: 3;
@@ -407,8 +407,8 @@ img {
   }
   .portrait {
     grid-row: auto;
-    align-items: flex-start;
-    height: 520px;
+    height: 420px;
+    margin: 0;
   }
   .about__col {
     grid-row: auto;
@@ -463,9 +463,6 @@ img {
 .cursor.is-link {
   width: 40px;
   height: 40px;
-}
-.cursor.is-mono {
-  filter: grayscale(1);
 }
 .cursor.is-lens {
   width: 120px;
