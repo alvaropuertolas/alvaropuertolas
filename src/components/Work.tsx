@@ -7,6 +7,7 @@ import { projects } from '@/data/projects';
 import { site } from '@/data/site';
 
 const n = projects.length;
+let opened = false; // la entrada solo se ve al abrir la web, no al volver al inicio
 const RANGE = 3; // miniaturas visibles por encima y por debajo del proyecto activo
 const COPIES = Math.ceil(RANGE / n) + 1;
 // Cada proyecto se repite arriba y abajo para que el carrusel dé la vuelta sin saltos.
@@ -25,8 +26,10 @@ export default function Work() {
   useEffect(() => {
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ratios = projects.map((p) => p.images[0].src.width / p.images[0].src.height);
-    let p = saved.current;
-    let target = p;
+    let target = saved.current;
+    // Entrada: el carrusel da una vuelta entera deprisa y frena hasta el primer proyecto.
+    let p = opened || !smooth ? target : target - n;
+    let ease = opened ? 0.12 : 0.05;
     let start = p;
     let gesture = false;
     let frame = 0;
@@ -90,8 +93,11 @@ export default function Work() {
 
     const tick = () => {
       frame = 0;
-      p = smooth ? p + (target - p) * 0.12 : target;
-      if (Math.abs(target - p) < 0.0005) p = target;
+      p = smooth ? p + (target - p) * ease : target;
+      if (Math.abs(target - p) < 0.0005) {
+        p = target;
+        opened = true; // se marca al terminar: en desarrollo React monta el efecto dos veces
+      }
       layout();
       if (p !== target) frame = requestAnimationFrame(tick);
     };
@@ -101,6 +107,7 @@ export default function Work() {
 
     // Al soltar, encaja en un proyecto; un gesto corto ya basta para pasar al siguiente.
     const begin = () => {
+      ease = 0.12;
       if (!gesture) {
         gesture = true;
         start = Math.round(target);
@@ -158,6 +165,11 @@ export default function Work() {
     };
 
     layout();
+    const spin = () => {
+      if (p !== target) frame = requestAnimationFrame(tick);
+    };
+    if (opened) spin();
+    else addEventListener('intro-done', spin, { once: true }); // gira cuando sube la cortina de la entrada
     const el = stage.current!;
     addEventListener('wheel', onWheel, { passive: true });
     addEventListener('keydown', onKey);
@@ -167,6 +179,7 @@ export default function Work() {
     el.addEventListener('touchend', onTouchEnd);
     return () => {
       saved.current = Math.round(target);
+      removeEventListener('intro-done', spin);
       cancelAnimationFrame(frame);
       clearTimeout(idle);
       removeEventListener('wheel', onWheel);

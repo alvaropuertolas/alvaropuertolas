@@ -119,6 +119,7 @@ img {
 
 /* ---------- Pastilla (Glisse) ---------- */
 .site-header {
+  animation: fade-in 0.8s 1.6s var(--ease) backwards; /* aparece cuando el carrusel frena */
   position: fixed;
   top: var(--edge);
   left: var(--edge);
@@ -147,6 +148,49 @@ img {
   font-weight: 700;
   letter-spacing: -0.03em;
   opacity: 1 !important;
+}
+
+/* ---------- Entrada: el nombre en grande y la pantalla sube como una cortina ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 55; /* por encima de la pastilla, por debajo del grano */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--gutter);
+  background: var(--bg);
+  color: var(--fg);
+  transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.intro.is-out {
+  transform: translateY(-100%);
+}
+.intro__name {
+  margin: 0;
+  overflow: clip;
+  font-size: 11.2vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.intro__name span {
+  display: inline-block;
+  animation: rise 0.9s var(--ease) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+.intro__name .reg {
+  animation-name: rise-small; /* el ® es pequeño: necesita bajar más para quedar oculto */
+}
+@keyframes rise-small {
+  from {
+    transform: translateY(400%);
+  }
 }
 
 /* ---------- Inicio: carrusel vertical ---------- */
@@ -220,6 +264,7 @@ img {
 
 /* Esquinas de abajo: alineadas con el texto de la pastilla */
 .corner {
+  animation: fade-in 0.8s 1.8s var(--ease) backwards;
   position: absolute;
   bottom: calc(var(--edge) + 6px);
   margin: 0;
