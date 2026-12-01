@@ -9,7 +9,7 @@ import T from '@/components/T';
 
 const n = projects.length;
 let opened = false; // la entrada solo se ve al abrir la web, no al volver al inicio
-const INTRO = 2600; // ms de la vuelta de entrada: rápida, pero cada proyecto se llega a ver
+const INTRO = 2300; // ms de la vuelta de entrada: rápida, pero cada proyecto se llega a ver
 const RANGE = 3; // miniaturas visibles por encima y por debajo del proyecto activo
 const COPIES = Math.ceil(RANGE / n) + 1;
 // Cada proyecto se repite arriba y abajo para que el carrusel dé la vuelta sin saltos.
