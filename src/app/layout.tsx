@@ -6,6 +6,7 @@ import Noise from '@/components/reactbits/Noise';
 import Cursor from '@/components/Cursor';
 import ScrambleLinks from '@/components/ScrambleLinks';
 import PageTransition from '@/components/PageTransition';
+import HandUnderline from '@/components/HandUnderline';
 import { site } from '@/data/site';
 import './globals.css';
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Header />
         <ScrambleLinks />
         <PageTransition />
+        <HandUnderline />
         {children}
         <Noise fixed opacity={0.07} fps={12} zIndex={60} />
         <Cursor />
