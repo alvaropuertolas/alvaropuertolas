@@ -44,6 +44,17 @@ export default function Portrait() {
     const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.18, clearcoat: 1 });
     const mark = new THREE.Mesh(geometry, material);
     scene.add(mark);
+    // Una luz que sigue al ratón por toda la página: el reflejo del metal se mueve como si lo iluminaras.
+    const lamp = new THREE.PointLight(0xffffff, 0, 0, 1.4);
+    lamp.position.set(0, 0, 3);
+    scene.add(lamp);
+    const light = { x: 0, y: 0 };
+    const onPage = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      light.x = ((e.clientX - (r.left + r.width / 2)) / r.width) * 3;
+      light.y = -((e.clientY - (r.top + r.height / 2)) / r.height) * 3;
+    };
+    addEventListener('pointermove', onPage);
 
     const resize = () => {
       const { width, height } = el.getBoundingClientRect();
@@ -84,6 +95,9 @@ export default function Portrait() {
         const t = Math.min(1, (now - start) / 1200);
         mark.scale.setScalar(1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2);
       }
+      lamp.position.x += (light.x - lamp.position.x) * 0.1;
+      lamp.position.y += (light.y - lamp.position.y) * 0.1;
+      lamp.intensity += (40 - lamp.intensity) * 0.05; // se enciende poco a poco al entrar
       renderer.render(scene, camera);
       raf = requestAnimationFrame(tick);
     };
@@ -93,6 +107,7 @@ export default function Portrait() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       el.removeEventListener('pointermove', onMove);
+      removeEventListener('pointermove', onPage);
       el.removeEventListener('pointerleave', onLeave);
       geometry.dispose();
       material.dispose();
