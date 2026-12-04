@@ -15,6 +15,13 @@ export default function ImageTrail() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Solo portadas reales: las grises de los proyectos de relleno no aportan nada en el rastro.
     const covers = projects.map((p) => p.images[0].src).filter((src) => !src.src.includes('/gris-'));
+    // Se precargan para que ninguna salga vacía (solo el marco blanco).
+    const ready = new Set<string>();
+    covers.forEach((c) => {
+      const pre = new Image();
+      pre.onload = () => ready.add(c.src);
+      pre.src = c.src;
+    });
     let last = { x: -1e4, y: -1e4 };
     let prev = { x: 0, y: 0 };
     let i = 0;
@@ -22,6 +29,7 @@ export default function ImageTrail() {
       if (Math.hypot(e.clientX - last.x, e.clientY - last.y) < GAP) return;
       last = { x: e.clientX, y: e.clientY };
       const c = covers[i++ % covers.length];
+      if (!ready.has(c.src)) return;
       const img = document.createElement('img');
       img.src = c.src;
       img.alt = '';
