@@ -86,12 +86,12 @@ export default function Work() {
         el.style.filter = b.t > 0.99 ? 'none' : `blur(${(1 - b.t) * 6}px) saturate(${0.4 + 0.6 * b.t})`;
       });
 
-      // Se dobla con la velocidad: la columna se inclina y estira un poco al moverse y se endereza al parar.
+      // Sensación de velocidad: la columna se estira un poco al moverse y vuelve al parar.
       bend += ((p - lastP) * 60 - bend) * 0.2;
       lastP = p;
       const list = stage.current!.querySelector<HTMLElement>('.reel__list');
       if (Math.abs(bend) < 0.01) bend = 0; // termina recto del todo
-      if (list) list.style.transform = `skewY(${Math.max(-3, Math.min(3, bend * 1.5))}deg) scaleY(${1 + Math.min(0.06, Math.abs(bend) * 0.02)})`;
+      if (list) list.style.transform = `scaleY(${1 + Math.min(0.04, Math.abs(bend) * 0.015)})`; // solo se estira, sin inclinarse
 
       const st = stage.current!.style;
       st.setProperty('--left', `${left}px`);
