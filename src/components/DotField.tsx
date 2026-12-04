@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 const GAP = 16; // px entre puntos de la trama
-const R = 55; // radio de la "mancha" que deja el ratón
+const R = 45; // radio de la "mancha" que deja el ratón
 const FADE = 0.975; // cuánto queda de la mancha en cada fotograma
 
 // Trama de puntos detrás de toda la web: el ratón la entinta al pasar (los puntos crecen) y se seca poco a poco.
