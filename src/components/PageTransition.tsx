@@ -5,30 +5,20 @@ import { usePathname, useRouter } from 'next/navigation';
 
 const EASE = 'cubic-bezier(0.7, 0, 0.2, 1)';
 
-// Transiciones entre páginas:
-// - desde el proyecto activo del carrusel, su foto crece hasta llenar la pantalla y se funde en la página del proyecto;
-// - en el resto de enlaces internos, una cortina tapa la página desde abajo y se levanta por arriba con la nueva.
+// Transición entre páginas: una cortina tapa la página desde abajo y se levanta por arriba con la nueva.
 export default function PageTransition() {
   const router = useRouter();
   const path = usePathname();
   const curtain = useRef<HTMLDivElement>(null);
-  const clone = useRef<HTMLImageElement | null>(null);
   const busy = useRef(false);
 
-  // Al llegar a la página nueva: se levanta la cortina o se funde la foto.
+  // Al llegar a la página nueva: se levanta la cortina.
   const reveal = () => {
     if (!busy.current) return;
     busy.current = false;
     const c = curtain.current!;
     c.style.transition = `transform 0.6s ${EASE}`;
     c.style.transform = 'translateY(-100%)';
-    const img = clone.current;
-    if (img) {
-      img.style.transition = 'opacity 0.6s ease';
-      img.style.opacity = '0';
-      setTimeout(() => img.remove(), 650);
-      clone.current = null;
-    }
   };
   useEffect(reveal, [path]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -61,23 +51,6 @@ export default function PageTransition() {
       busy.current = true;
       setTimeout(reveal, 4000); // si la navegación tarda o falla, se destapa igual y no se queda bloqueado
       const href = strip(url.pathname) + url.search + url.hash;
-
-      const photo = slot?.querySelector('img');
-      if (photo) {
-        // La foto se separa del carrusel y crece hasta llenar la pantalla.
-        const r = photo.getBoundingClientRect();
-        const img = photo.cloneNode() as HTMLImageElement;
-        img.className = 'transition-photo';
-        Object.assign(img.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-        document.body.appendChild(img);
-        clone.current = img;
-        requestAnimationFrame(() => {
-          img.style.transition = `all 0.7s ${EASE}`;
-          Object.assign(img.style, { left: '0px', top: '0px', width: '100vw', height: '100svh' });
-        });
-        setTimeout(() => router.push(href), 700);
-        return;
-      }
 
       // Cortina: sube desde abajo hasta tapar la página, y entonces se navega.
       const c = curtain.current!;

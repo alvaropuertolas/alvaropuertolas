@@ -169,12 +169,6 @@ html[lang='en'] [lang='es'] {
   transform: translateY(100%);
   pointer-events: none;
 }
-.transition-photo {
-  position: fixed;
-  z-index: 57;
-  object-fit: cover;
-  pointer-events: none;
-}
 
 /* ---------- Entrada: el nombre en grande y la pantalla sube como una cortina ---------- */
 .intro {
