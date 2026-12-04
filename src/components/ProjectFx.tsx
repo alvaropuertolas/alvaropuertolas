@@ -38,6 +38,22 @@ export default function ProjectFx() {
           { y: -depth, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } },
         );
       });
+      // Franja del nombre: avanza sola y acelera con la velocidad del scroll.
+      const track = document.querySelector<HTMLElement>('.marquee__track');
+      if (track) {
+        let x = 0;
+        let boost = 0;
+        ScrollTrigger.create({ onUpdate: (self) => (boost = Math.min(30, Math.abs(self.getVelocity()) / 100)) });
+        const move = (_t: number, dt: number) => {
+          boost *= 0.94;
+          x -= (0.6 + boost) * (dt / 16);
+          const half = track.scrollWidth / 2;
+          if (-x >= half) x += half; // la pista tiene el nombre repetido: al llegar a la mitad vuelve sin salto
+          track.style.transform = `translateX(${x}px)`;
+        };
+        gsap.ticker.add(move);
+        return () => gsap.ticker.remove(move);
+      }
     });
     return () => ctx.revert();
   }, []);

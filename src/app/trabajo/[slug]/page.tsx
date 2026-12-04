@@ -150,6 +150,18 @@ export default async function ProjectPage(props: PageProps<'/trabajo/[slug]'>) {
               <T es={project.quote} en={project.en.quote ?? project.quote} />
             </blockquote>}
 
+      {/* Franja con el nombre que se desliza más rápido cuanto más rápido se hace scroll */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee__track">
+          {Array.from({ length: 8 }, (_, i) => (
+            <span key={i}>
+              {site.brand}
+              <span className="reg">®</span> —{' '}
+            </span>
+          ))}
+        </div>
+      </div>
+
       <Link href={`/trabajo/${next.slug}`} className="project__next">
         <span>
           <T es="Siguiente" en="Next" /> — {code(next.type)}

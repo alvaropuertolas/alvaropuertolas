@@ -698,6 +698,22 @@ html[lang='en'] [lang='es'] {
   letter-spacing: -0.04em;
 }
 
+.marquee {
+  overflow: hidden;
+  margin-top: clamp(80px, 10vw, 160px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  will-change: transform;
+}
 .project__next {
   display: block;
   margin: clamp(80px, 10vw, 160px) var(--gutter) 0;
