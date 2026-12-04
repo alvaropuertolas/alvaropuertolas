@@ -179,6 +179,43 @@ export default function Work() {
     const onTouchEnd = () => {
       if (gesture) settle();
     };
+    // Arrastrar con el ratón: el carrusel sigue a la mano y, al soltar, continúa por inercia antes de encajar.
+    let dragY = 0;
+    let dragVel = 0;
+    let dragging = false;
+    let dragged = false;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true;
+      dragged = false;
+      dragY = e.clientY;
+      dragVel = 0;
+      introStart = 0;
+      begin();
+    };
+    const onDrag = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dy = (dragY - e.clientY) / (innerHeight * 0.5);
+      if (Math.abs(e.clientY - dragY) > 0 && !dragged && Math.abs(dy) * innerHeight * 0.5 > 4) dragged = true;
+      dragY = e.clientY;
+      dragVel = dragVel * 0.6 + dy * 0.4;
+      target += dy;
+      kick();
+    };
+    const onUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      target += dragVel * 8; // inercia: sigue un poco en la dirección del gesto
+      settle();
+    };
+    // Si se ha arrastrado, el clic al soltar no abre el proyecto.
+    const onClickCapture = (e: MouseEvent) => {
+      if (!dragged) return;
+      dragged = false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    };
+
     const onKey = (e: KeyboardEvent) => {
       const step = ({ ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 } as Record<string, number>)[
         e.key
@@ -214,6 +251,10 @@ export default function Work() {
     el.addEventListener('touchstart', onTouchStart, { passive: true });
     el.addEventListener('touchmove', onTouchMove, { passive: true });
     el.addEventListener('touchend', onTouchEnd);
+    el.addEventListener('pointerdown', onDown);
+    addEventListener('pointermove', onDrag);
+    addEventListener('pointerup', onUp);
+    addEventListener('click', onClickCapture, true); // en window: va antes que la transición de página
     return () => {
       saved.current = Math.round(target);
       removeEventListener('intro-done', spin);
@@ -225,6 +266,10 @@ export default function Work() {
       el.removeEventListener('touchstart', onTouchStart);
       el.removeEventListener('touchmove', onTouchMove);
       el.removeEventListener('touchend', onTouchEnd);
+      el.removeEventListener('pointerdown', onDown);
+      removeEventListener('pointermove', onDrag);
+      removeEventListener('pointerup', onUp);
+      removeEventListener('click', onClickCapture, true);
     };
   }, []);
 
@@ -245,6 +290,7 @@ export default function Work() {
                 <Link
                   href={`/trabajo/${proj.slug}`}
                   tabIndex={real ? undefined : -1}
+                  draggable={false}
                   aria-label={`${proj.title}, ${proj.type.toLowerCase()}, ${proj.year}`}
                   onClick={(e) => {
                     // Una miniatura primero viene al centro; el proyecto activo abre su página.
@@ -255,7 +301,7 @@ export default function Work() {
                   }}
                   onFocus={real ? () => go.current(i) : undefined}
                 >
-                  <Image src={proj.images[0].src} alt="" fill placeholder="blur" sizes="(max-width: 800px) 100vw, 36vw" />
+                  <Image src={proj.images[0].src} alt="" fill placeholder="blur" sizes="(max-width: 800px) 100vw, 36vw" draggable={false} />
                 </Link>
               </li>
             );

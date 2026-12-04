@@ -224,6 +224,7 @@ html[lang='en'] [lang='es'] {
 }
 .reel__stage {
   touch-action: none;
+  user-select: none; /* se arrastra con el ratón */
 }
 .reel__list {
   position: absolute;
