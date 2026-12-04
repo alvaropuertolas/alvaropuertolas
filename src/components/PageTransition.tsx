@@ -73,13 +73,26 @@ export default function PageTransition() {
       c.style.transition = 'none';
       c.style.transform = 'translateY(100%)';
       requestAnimationFrame(() => {
-        c.style.transition = `transform 0.5s ${EASE}`;
+        c.style.transition = `transform 0.35s ${EASE}`;
         c.style.transform = 'translateY(0)';
       });
-      setTimeout(() => router.push(href), 500);
+      setTimeout(() => router.push(href), 350);
+    };
+    // Precarga la página en cuanto el ratón se acerca al enlace: al hacer clic ya está lista.
+    const onHover = (e: Event) => {
+      const a = (e.target as Element).closest?.('a');
+      if (!a) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin === location.origin && url.pathname !== location.pathname) router.prefetch(url.pathname);
     };
     document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
+    document.addEventListener('pointerover', onHover);
+    document.addEventListener('focusin', onHover);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('pointerover', onHover);
+      document.removeEventListener('focusin', onHover);
+    };
   }, [router]);
 
   return <div ref={curtain} className="page-curtain" aria-hidden="true" />;
