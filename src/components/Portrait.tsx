@@ -13,6 +13,14 @@ export default function Portrait() {
 
   useEffect(() => {
     const el = box.current!;
+    // El texto cierra la vuelta entera: se reparte el sobrante como espacio entre letras (Safari ignora textLength).
+    document.fonts.ready.then(() =>
+      el.querySelectorAll<SVGTextPathElement>('.portrait__ring textPath').forEach((tp) => {
+        tp.style.letterSpacing = '0px'; // se mide con la tipografía ya cargada
+        const len = tp.getComputedTextLength();
+        if (len) tp.style.letterSpacing = `${(2 * Math.PI * 90 - len) / (tp.textContent ?? '').length}px`;
+      }),
+    );
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -61,7 +69,7 @@ export default function Portrait() {
       renderer.setSize(width, height);
       camera.aspect = width / height;
       // El ® ocupa el 80 % de la caja, centrado.
-      const viewH = Math.max(markH, markW / camera.aspect) / 0.8; // que tampoco se corte de ancho
+      const viewH = Math.max(markH, markW / camera.aspect) / 0.66; // deja sitio al anillo de texto; que tampoco se corte de ancho
       camera.position.z = viewH / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       camera.updateProjectionMatrix();
     };
@@ -120,7 +128,20 @@ export default function Portrait() {
 
   return (
     <figure className="portrait">
-      <div ref={box} className="portrait__frame" aria-hidden="true" />
+      <div ref={box} className="portrait__frame" aria-hidden="true">
+        {/* Anillo de texto girando alrededor del ®, como un sello */}
+        <svg className="portrait__ring" viewBox="0 0 200 200">
+          <defs>
+            <path id="ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
+          </defs>
+          <text lang="es">
+            <textPath href="#ring">DISEÑADOR GRÁFICO · BARCELONA · DISPONIBLE PARA PROYECTOS ·</textPath>
+          </text>
+          <text lang="en">
+            <textPath href="#ring">GRAPHIC DESIGNER · BARCELONA · AVAILABLE FOR PROJECTS ·</textPath>
+          </text>
+        </svg>
+      </div>
     </figure>
   );
 }

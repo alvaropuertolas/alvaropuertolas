@@ -372,6 +372,28 @@ html[lang='en'] [lang='es'] {
 .portrait__frame canvas {
   display: block;
 }
+.portrait__frame {
+  position: relative;
+  container-type: size;
+}
+.portrait__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw, 100cqh);
+  translate: -50% -50%;
+  pointer-events: none;
+  fill: currentColor;
+  font-family: var(--font-label);
+  font-variation-settings: var(--wide);
+  font-size: 9px;
+  animation: spin 40s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
 .about__col {
   grid-row: 3;
   align-self: end; /* su última línea, a la altura del último proyecto del índice */
