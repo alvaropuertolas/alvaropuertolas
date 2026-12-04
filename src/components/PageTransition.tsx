@@ -34,6 +34,9 @@ export default function PageTransition() {
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Los enlaces ya llevan /alvaropuertolas delante y router.push lo vuelve a añadir.
+    const base = process.env.BASE_PATH ?? '';
+    const strip = (path: string) => (base && path.startsWith(base) ? path.slice(base.length) || '/' : path);
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest?.('a');
@@ -49,7 +52,7 @@ export default function PageTransition() {
       if (busy.current) return;
       busy.current = true;
       setTimeout(reveal, 4000); // si la navegación tarda o falla, se destapa igual y no se queda bloqueado
-      const href = url.pathname + url.search + url.hash;
+      const href = strip(url.pathname) + url.search + url.hash;
 
       const photo = slot?.querySelector('img');
       if (photo) {
@@ -83,7 +86,7 @@ export default function PageTransition() {
       const a = (e.target as Element).closest?.('a');
       if (!a) return;
       const url = new URL(a.href, location.href);
-      if (url.origin === location.origin && url.pathname !== location.pathname) router.prefetch(url.pathname);
+      if (url.origin === location.origin && url.pathname !== location.pathname) router.prefetch(strip(url.pathname));
     };
     document.addEventListener('click', onClick, true);
     document.addEventListener('pointerover', onHover);
