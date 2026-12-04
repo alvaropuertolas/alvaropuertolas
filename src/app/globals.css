@@ -125,11 +125,11 @@ html[lang='en'] [lang='es'] {
 
 /* ---------- Pastilla (Glisse) ---------- */
 .site-header {
-  animation: fade-in 0.8s 1.6s var(--ease) backwards; /* aparece cuando el carrusel frena */
+  animation: fade-in 0.6s 0.4s var(--ease) backwards; /* aparece enseguida: se puede usar aunque la entrada siga */
   position: fixed;
   top: var(--edge);
   left: var(--edge);
-  z-index: 50;
+  z-index: 58; /* por encima de la pantalla de entrada y de las cortinas */
 }
 .site-header__glass {
   border-radius: 999px;
