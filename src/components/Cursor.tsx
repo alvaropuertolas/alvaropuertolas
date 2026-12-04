@@ -18,6 +18,8 @@ uniform sampler2D uTex;
 uniform vec2 uCenter; // punto bajo el cursor, en coordenadas de la imagen (0..1, y hacia abajo)
 uniform vec2 uRadius; // radio de la lupa en coordenadas de la imagen
 uniform float uTime;
+uniform vec2 uPx;     // tamaño de la imagen en pantalla (px), para la trama
+uniform float uHalf;  // cuánto se ve el semitono de la foto ahora mismo (0..1)
 varying vec2 vP;      // -1..1 dentro de la lupa
 
 // Color con la separación de canales del cristal (más fuerte hacia el filo).
@@ -44,6 +46,13 @@ void main() {
     vec2 o = vec2(cos(a), sin(a)) * blur * uRadius;
     col += glass(base + o, ca, aberr) * 0.1;
   }
+
+  // La misma trama que pinta el CSS (puntos de 4 px, umbral duro): la lupa ve la foto tal y como está.
+  vec2 cell = mod(base * uPx, 4.0) - 2.0;
+  float dotb = clamp(length(cell) / 2.5, 0.0, 1.0);
+  float lum = dot(col, vec3(0.299, 0.587, 0.114));
+  float ink = smoothstep(0.46, 0.54, (1.0 - lum) * (1.0 - dotb));
+  col = mix(col, vec3(1.0 - ink), uHalf);
 
   col *= 0.92 + 0.08 * (1.0 - k);                 // el cristal oscurece un poco hacia el borde
   col += pow(k, 6.0) * 0.18;                      // filo con un poco de luz, sin aro
@@ -81,17 +90,21 @@ function makeLens(canvas: HTMLCanvasElement) {
   const uCenter = gl.getUniformLocation(prog, 'uCenter');
   const uRadius = gl.getUniformLocation(prog, 'uRadius');
   const uTime = gl.getUniformLocation(prog, 'uTime');
+  const uPx = gl.getUniformLocation(prog, 'uPx');
+  const uHalf = gl.getUniformLocation(prog, 'uHalf');
   return {
     setImage(img: HTMLImageElement) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     },
-    draw(cx: number, cy: number, rx: number, ry: number) {
+    draw(cx: number, cy: number, rx: number, ry: number, w: number, h: number, half: number) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uCenter, cx, cy);
       gl.uniform2f(uRadius, rx, ry);
       gl.uniform1f(uTime, performance.now() / 1000);
+      gl.uniform2f(uPx, w, h);
+      gl.uniform1f(uHalf, half);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
   };
@@ -135,7 +148,8 @@ export default function Cursor() {
       el.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
       if (img && lens) {
         const r = img.getBoundingClientRect();
-        lens.draw((cx - r.left) / r.width, (cy - r.top) / r.height, LENS / 2 / r.width, LENS / 2 / r.height);
+        const half = img.parentElement?.querySelector('.halftone');
+        lens.draw((cx - r.left) / r.width, (cy - r.top) / r.height, LENS / 2 / r.width, LENS / 2 / r.height, r.width, r.height, half ? +getComputedStyle(half).opacity : 0);
       }
       if (img || Math.abs(x - cx) + Math.abs(y - cy) > 0.1) frame = requestAnimationFrame(render);
     };
