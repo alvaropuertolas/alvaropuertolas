@@ -68,6 +68,8 @@ export default async function ProjectPage(props: PageProps<'/trabajo/[slug]'>) {
   return (
     <main id="contenido" className="project">
       <ProjectFx />
+      <div className="edge-blur edge-blur--top" aria-hidden="true" />
+      <div className="edge-blur edge-blur--bottom" aria-hidden="true" />
       <header className="project__head">
         <div className="project__bar">
           <Link href="/" className="project__back">

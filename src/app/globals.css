@@ -550,6 +550,26 @@ html[lang='en'] [lang='es'] {
   margin: 6px 0 0;
 }
 
+/* Desenfoque gradual en los bordes de la pantalla: el contenido se funde al entrar y salir */
+.edge-blur {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: 90px;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.edge-blur--top {
+  top: 0;
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+.edge-blur--bottom {
+  bottom: 0;
+  mask-image: linear-gradient(to top, #000, transparent);
+}
+
 /* Figuras con pie numerado */
 .fig {
   margin: 0;
