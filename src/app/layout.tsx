@@ -6,6 +6,7 @@ import Noise from '@/components/reactbits/Noise';
 import Cursor from '@/components/Cursor';
 import ScrambleLinks from '@/components/ScrambleLinks';
 import Magnets from '@/components/Magnets';
+import PageTransition from '@/components/PageTransition';
 import { site } from '@/data/site';
 import './globals.css';
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Header />
         <ScrambleLinks />
         <Magnets />
+        <PageTransition />
         {children}
         <Noise fixed opacity={0.07} fps={12} zIndex={60} />
         <Cursor />
