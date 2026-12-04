@@ -17,7 +17,13 @@ export default function ScrambleLinks() {
       const span = a.querySelector<HTMLElement>(`[lang="${document.documentElement.lang}"]`);
       if (!span || gsap.isTweening(span)) return;
       span.dataset.text ??= span.textContent ?? '';
-      gsap.to(span, { duration: 0.5, scrambleText: { text: span.dataset.text, chars: 'lowerCase', speed: 0.8 } });
+      // Ancho fijo mientras se revuelve: las letras al azar miden distinto y movían la pastilla entera.
+      Object.assign(span.style, { display: 'inline-block', width: `${span.getBoundingClientRect().width}px`, whiteSpace: 'nowrap' });
+      gsap.to(span, {
+        duration: 0.5,
+        scrambleText: { text: span.dataset.text, chars: 'lowerCase', speed: 0.8 },
+        onComplete: () => Object.assign(span.style, { display: '', width: '', whiteSpace: '' }),
+      });
     };
     links.forEach((a) => a.addEventListener('mouseenter', onEnter));
     return () => links.forEach((a) => a.removeEventListener('mouseenter', onEnter));
