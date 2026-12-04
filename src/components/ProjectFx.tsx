@@ -23,7 +23,7 @@ export default function ProjectFx() {
       gsap.utils.toArray<HTMLElement>('.fig__media').forEach((media) => {
         const tl = gsap.timeline({ scrollTrigger: { trigger: media, start: 'top 85%', once: true } });
         tl.from(media, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' });
-        tl.fromTo(media.querySelector('.halftone'), { opacity: 1 }, { opacity: 0, duration: 0.9, ease: 'power2.inOut', clearProps: 'opacity' }, '+=0.35');
+        tl.fromTo(media.querySelector('.halftone'), { opacity: 1 }, { opacity: 0, duration: 1.6, ease: 'sine.inOut', clearProps: 'opacity' }, '+=0.3');
       });
 
       // Parallax suave: las fotos y la cita se mueven a otra velocidad que el texto.

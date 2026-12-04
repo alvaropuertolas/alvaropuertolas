@@ -705,16 +705,6 @@ html[lang='en'] [lang='es'] {
   background: radial-gradient(circle, #000 0, #fff 2.5px) 0 0 / 4px 4px; /* trama fina: más detalle */
   mix-blend-mode: screen;
 }
-.fig__media:hover .halftone {
-  animation: halftone 1s ease;
-}
-@keyframes halftone {
-  20%,
-  55% {
-    opacity: 1;
-  }
-}
-
 /* Figuras con pie numerado */
 .fig {
   margin: 0;

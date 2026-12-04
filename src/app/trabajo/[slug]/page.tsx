@@ -37,7 +37,7 @@ function Figure({ img, en, n, kind, sizes, preload }: { img: Img; en: string; n:
     <figure className={`fig fig--${kind}`}>
       <div className="fig__media" style={{ '--src': `url(${img.src.src})` } as CSSProperties}>
         <Image src={img.src} alt={img.alt} placeholder="blur" sizes={sizes} preload={preload} draggable={false} />
-        {/* Trama de semitono que aparece un instante al pasar el ratón */}
+        {/* Trama de semitono: la foto entra así y se funde a la imagen normal */}
         <div className="halftone" aria-hidden="true" />
       </div>
       <figcaption>
