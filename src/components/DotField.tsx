@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 const GAP = 16; // px entre puntos de la trama
-const R = 90; // radio de la "mancha" que deja el ratón
+const R = 55; // radio de la "mancha" que deja el ratón
 const FADE = 0.975; // cuánto queda de la mancha en cada fotograma
 
 // Trama de puntos detrás de toda la web: el ratón la entinta al pasar (los puntos crecen) y se seca poco a poco.
@@ -68,7 +68,7 @@ export default function DotField() {
           busy = true;
           ctx.globalAlpha = v * 0.8;
           ctx.beginPath();
-          ctx.arc(c * GAP, r * GAP, 0.7 + v * GAP * 0.55, 0, Math.PI * 2);
+          ctx.arc(c * GAP, r * GAP, 0.7 + v * GAP * 0.4, 0, Math.PI * 2);
           ctx.fill();
         }
       if (busy) raf = requestAnimationFrame(draw); // en reposo no gasta nada

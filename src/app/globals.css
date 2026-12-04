@@ -1,5 +1,7 @@
 /* Blanco o negro según el tema del dispositivo */
 :root {
+  /* trama de puntos de fondo: centros en múltiplos de 16 px (igual que el canvas de DotField) */
+  --dots: radial-gradient(circle, color-mix(in srgb, var(--fg) 13%, transparent) 0.8px, transparent 1.3px) -8px -8px / 16px 16px;
   color-scheme: light dark;
   --bg: #ffffff;
   --fg: #0a0a0a;
@@ -184,7 +186,7 @@ html[lang='en'] [lang='es'] {
   flex-direction: column;
   justify-content: flex-end;
   padding: var(--gutter);
-  background: var(--bg);
+  background: var(--dots), var(--bg); /* la misma trama de fondo, quieta */
   color: var(--fg);
   transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
 }
@@ -378,7 +380,7 @@ html[lang='en'] [lang='es'] {
   height: 100%;
   pointer-events: none;
   /* los centros de los puntos caen en múltiplos de 16 px, igual que en el canvas */
-  background: radial-gradient(circle, color-mix(in srgb, var(--fg) 13%, transparent) 0.8px, transparent 1.3px) -8px -8px / 16px 16px;
+  background: var(--dots);
 }
 .about--center .about__intro {
   position: relative;
