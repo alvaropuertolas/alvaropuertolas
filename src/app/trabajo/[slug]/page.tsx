@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -34,7 +35,11 @@ function arrange(imgs: Img[]): Block[] {
 function Figure({ img, en, n, kind, sizes, preload }: { img: Img; en: string; n: number; kind: string; sizes: string; preload?: boolean }) {
   return (
     <figure className={`fig fig--${kind}`}>
-      <Image src={img.src} alt={img.alt} placeholder="blur" sizes={sizes} preload={preload} />
+      <div className="fig__media" style={{ '--src': `url(${img.src.src})` } as CSSProperties}>
+        <Image src={img.src} alt={img.alt} placeholder="blur" sizes={sizes} preload={preload} draggable={false} />
+        {/* Trama de semitono que aparece un instante al pasar el ratón */}
+        <div className="halftone" aria-hidden="true" />
+      </div>
       <figcaption>
         <span>Fig. {pad(n)}</span>
         <T es={img.alt} en={en} />

@@ -615,6 +615,47 @@ html[lang='en'] [lang='es'] {
   mask-image: linear-gradient(to top, #000, transparent);
 }
 
+/* Semitono: al pasar el ratón la foto se ve un instante como impresa en puntos */
+.fig__media {
+  position: relative;
+}
+.fig--tall .fig__media {
+  width: fit-content;
+  margin-inline: auto;
+}
+.halftone {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  filter: contrast(18);
+  opacity: 0;
+  pointer-events: none;
+}
+.halftone::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  background: var(--src) center / cover;
+  filter: grayscale(1) blur(2px);
+}
+.halftone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #000 0, #fff 4px) 0 0 / 8px 8px;
+  mix-blend-mode: screen;
+}
+.fig__media:hover .halftone {
+  animation: halftone 1s ease;
+}
+@keyframes halftone {
+  20%,
+  55% {
+    opacity: 1;
+  }
+}
+
 /* Figuras con pie numerado */
 .fig {
   margin: 0;
