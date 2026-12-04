@@ -7,7 +7,7 @@ import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 
 gsap.registerPlugin(DrawSVGPlugin);
 
-const LINKS = '.about a';
+const LINKS = '.about__col a, .about__mail'; // el email y los enlaces de los textos (no el índice)
 // Trazo algo irregular, como hecho a mano.
 const PATH = 'M2,9 C40,4 80,11 120,7 S200,3 238,8';
 
@@ -27,8 +27,9 @@ export default function HandUnderline() {
       );
       const stroke = a.querySelector('.hand path')!;
       gsap.set(stroke, { drawSVG: '0%' });
-      const enter = () => gsap.to(stroke, { drawSVG: '0% 100%', duration: 0.5, ease: 'power2.out' });
-      const leave = () => gsap.to(stroke, { drawSVG: '100% 100%', duration: 0.4, ease: 'power2.in' });
+      // Siempre se dibuja de izquierda a derecha y se borra hacia la derecha.
+      const enter = () => gsap.fromTo(stroke, { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: 0.5, ease: 'power2.out', overwrite: true });
+      const leave = () => gsap.to(stroke, { drawSVG: '100% 100%', duration: 0.35, ease: 'power2.in', overwrite: true });
       a.addEventListener('mouseenter', enter);
       a.addEventListener('mouseleave', leave);
       off.push(() => {
