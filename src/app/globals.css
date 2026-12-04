@@ -366,6 +366,42 @@ html[lang='en'] [lang='es'] {
 .prox {
   transition: font-variation-settings 0.25s;
 }
+/* Contacto: rastro de portadas detrás del texto */
+.trail-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.trail {
+  position: absolute;
+  object-fit: cover;
+  translate: -50% -50%;
+  animation: trail 1.1s var(--ease) forwards;
+}
+@keyframes trail {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  15% {
+    opacity: 1;
+    scale: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+.about--center .about__intro {
+  position: relative;
+  z-index: 1; /* la frase, por encima del rastro */
+}
+
 /* Contacto: la frase sola, en el centro de la pantalla */
 .about--center {
   display: flex;
