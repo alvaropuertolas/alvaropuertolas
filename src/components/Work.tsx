@@ -75,6 +75,7 @@ export default function Work() {
       boxes.forEach((b, s) => {
         const el = items.current[s];
         if (!el) return;
+        el.toggleAttribute('data-center', Math.abs(b.d) < 0.5); // el que está en el centro (lo usa la transición al proyecto)
         const far = Math.abs(b.d) > RANGE + 0.5;
         el.style.visibility = far ? 'hidden' : '';
         if (far) return;

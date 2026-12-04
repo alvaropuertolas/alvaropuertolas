@@ -16,7 +16,7 @@ export default function PageTransition() {
   const busy = useRef(false);
 
   // Al llegar a la página nueva: se levanta la cortina o se funde la foto.
-  useEffect(() => {
+  const reveal = () => {
     if (!busy.current) return;
     busy.current = false;
     const c = curtain.current!;
@@ -29,7 +29,8 @@ export default function PageTransition() {
       setTimeout(() => img.remove(), 650);
       clone.current = null;
     }
-  }, [path]);
+  };
+  useEffect(reveal, [path]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -42,11 +43,12 @@ export default function PageTransition() {
 
       // En el carrusel solo el proyecto del centro abre su página (las miniaturas lo traen al centro).
       const slot = a.closest<HTMLElement>('.reel__item');
-      if (slot && slot.style.opacity !== '1') return;
+      if (slot && !slot.hasAttribute('data-center')) return;
 
       e.preventDefault();
       if (busy.current) return;
       busy.current = true;
+      setTimeout(reveal, 4000); // si la navegación tarda o falla, se destapa igual y no se queda bloqueado
       const href = url.pathname + url.search + url.hash;
 
       const photo = slot?.querySelector('img');
