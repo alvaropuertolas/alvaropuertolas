@@ -147,6 +147,9 @@ html[lang='en'] [lang='es'] {
   opacity: 0.75;
   transition: opacity 0.2s;
 }
+.site-header__nav a * {
+  pointer-events: none; /* el clic siempre cae en el enlace, aunque sus letras se estén reescribiendo */
+}
 .site-header__nav a:hover {
   opacity: 1;
 }

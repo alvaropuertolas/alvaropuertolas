@@ -37,7 +37,15 @@ export default function PageTransition() {
     // Los enlaces ya llevan /alvaropuertolas delante y router.push lo vuelve a añadir.
     const base = process.env.BASE_PATH ?? '';
     const strip = (path: string) => (base && path.startsWith(base) ? path.slice(base.length) || '/' : path);
+    let pressed: Element | null = null;
     const onClick = (e: MouseEvent) => {
+      const hit = (e.target as Element).closest?.('a');
+      // El clic que sigue a una pulsación ya atendida en la pastilla no debe navegar otra vez.
+      if (e.type === 'click' && hit && hit === pressed) {
+        pressed = null;
+        e.preventDefault();
+        return;
+      }
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest?.('a');
       if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
@@ -88,11 +96,20 @@ export default function PageTransition() {
       const url = new URL(a.href, location.href);
       if (url.origin === location.origin && url.pathname !== location.pathname) router.prefetch(strip(url.pathname));
     };
+    // En la pastilla se navega al pulsar, sin esperar a soltar: responde al instante aunque las letras se estén revolviendo.
+    const onPress = (e: PointerEvent) => {
+      const a = (e.target as Element).closest?.('.site-header a');
+      if (!a || e.pointerType !== 'mouse') return;
+      onClick(e);
+      if (e.defaultPrevented) pressed = a;
+    };
     document.addEventListener('click', onClick, true);
+    document.addEventListener('pointerdown', onPress, true);
     document.addEventListener('pointerover', onHover);
     document.addEventListener('focusin', onHover);
     return () => {
       document.removeEventListener('click', onClick, true);
+      document.removeEventListener('pointerdown', onPress, true);
       document.removeEventListener('pointerover', onHover);
       document.removeEventListener('focusin', onHover);
     };
