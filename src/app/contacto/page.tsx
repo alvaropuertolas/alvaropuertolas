@@ -3,6 +3,7 @@ import { site } from '@/data/site';
 import { makeInk } from '@/components/ink';
 import NoScroll from '@/components/NoScroll';
 import T from '@/components/T';
+import ProximityText from '@/components/ProximityText';
 
 export const metadata: Metadata = {
   title: `Contacto | ${site.name}`,
@@ -19,7 +20,7 @@ export default function ContactPage() {
         <h1 className="about__hello">
           <T es={es('¿Tienes un proyecto en mente? Escríbeme a')} en={en('Have a project in mind? Write to me at')} />{' '}
           <a className="about__mail" href={`mailto:${site.email}`}>
-            <T es={es(site.email)} en={en(site.email)} />
+            <ProximityText text={site.email} className="about__mail-text" />
           </a>
         </h1>
       </div>

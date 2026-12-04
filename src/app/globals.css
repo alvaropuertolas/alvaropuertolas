@@ -315,6 +315,13 @@ html[lang='en'] [lang='es'] {
 .about__mail {
   overflow-wrap: anywhere;
 }
+/* Email de Contacto: aparece tras la frase y engorda letra a letra cerca del cursor */
+.about__mail-text {
+  animation: ink 0.7s 0.5s var(--ease) both;
+}
+.prox {
+  transition: font-variation-settings 0.25s;
+}
 /* Contacto: la frase sola, en el centro de la pantalla */
 .about--center {
   display: flex;
