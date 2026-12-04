@@ -3,49 +3,41 @@
 import { useEffect, useRef } from 'react';
 
 const PIECES = '.reel__item img, .fig img';
-const LENS = 80; // px de diámetro de la lupa
+const LENS = 40; // px de diámetro de la lupa: igual que el círculo sobre los enlaces
 
-// Lente de cristal como la del primer prototipo: abomba el centro, comprime el borde,
-// separa los colores en el filo (aberración cromática) y tiene un brillo de cristal.
+// Lupa de cristal líquido: centro limpio y algo ampliado, bisel que dobla la imagen en el borde y un filo de luz.
 const VERT = `
 attribute vec2 aPos;
 varying vec2 vP;
 void main() { vP = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }
 `;
 const FRAG = `
+#extension GL_OES_standard_derivatives : enable
 precision mediump float;
 uniform sampler2D uTex;
 uniform vec2 uCenter; // punto bajo el cursor, en coordenadas de la imagen (0..1, y hacia abajo)
 uniform vec2 uRadius; // radio de la lupa en coordenadas de la imagen
-uniform float uTime;
 uniform vec2 uPx;     // tamaño de la imagen en pantalla (px), para la trama
 uniform float uHalf;  // cuánto se ve el semitono de la foto ahora mismo (0..1)
 varying vec2 vP;      // -1..1 dentro de la lupa
 
-// Color con la separación de canales del cristal (más fuerte hacia el filo).
-vec3 glass(vec2 uv, vec2 dir, float amount) {
-  return vec3(texture2D(uTex, uv + dir * amount).r, texture2D(uTex, uv).g, texture2D(uTex, uv - dir * amount).b);
-}
-
 void main() {
   float r = length(vP);
-  if (r > 1.0) discard;
-  float k = 1.0 - sqrt(1.0 - r * r);              // 0 en el centro, 1 en el filo
-  // Distorsión que se mueve despacio, como cristal líquido (más fuerte hacia el borde).
-  vec2 q = vP + vec2(sin(vP.y * 7.0 + uTime * 1.6), cos(vP.x * 7.0 - uTime * 1.3)) * 0.05 * k;
-  vec2 dir = q * (0.42 + 0.4 * k);                // centro ampliado ~2,4x, borde comprimido
-  vec2 base = uCenter + vec2(dir.x, -dir.y) * uRadius;
-  vec2 ca = vec2(q.x, -q.y) * uRadius;
-  float aberr = 0.05 * k * k;
+  float aa = fwidth(r);
+  if (r > 1.0 + aa) discard;
+  vec2 n = r > 0.0 ? vP / r : vec2(0.0);
 
-  // Desenfoque de cristal esmerilado: nítido en el centro, cada vez más borroso hacia el filo.
-  float blur = 0.14 * k * k;
-  vec3 col = glass(base, ca, aberr) * 0.2;
-  for (int i = 0; i < 8; i++) {
-    float a = float(i) * 0.785398;
-    vec2 o = vec2(cos(a), sin(a)) * blur * uRadius;
-    col += glass(base + o, ca, aberr) * 0.1;
-  }
+  // Dentro, lente convexa: amplía el centro y se va curvando hacia fuera.
+  float lens = 0.68 + 0.22 * r * r;
+  // En el borde, bisel de cristal líquido: dobla la imagen con fuerza en una franja fina.
+  float bevel = smoothstep(0.55, 1.0, r);
+  float bend = bevel * bevel * (3.0 - 2.0 * bevel);
+  float scale = lens * (1.0 - 0.4 * bend);
+  vec2 p = vP * scale;
+  vec2 base = uCenter + vec2(p.x, -p.y) * uRadius;
+  // Un poco de dispersión, solo en el bisel.
+  vec2 disp = vec2(n.x, -n.y) * uRadius * 0.024 * bend;
+  vec3 col = vec3(texture2D(uTex, base - disp).r, texture2D(uTex, base).g, texture2D(uTex, base + disp).b);
 
   // La misma trama que pinta el CSS (puntos de 4 px, umbral duro): la lupa ve la foto tal y como está.
   vec2 cell = mod(base * uPx, 4.0) - 2.0;
@@ -54,16 +46,21 @@ void main() {
   float ink = smoothstep(0.46, 0.54, (1.0 - lum) * (1.0 - dotb));
   col = mix(col, vec3(1.0 - ink), uHalf);
 
-  col *= 0.92 + 0.08 * (1.0 - k);                 // el cristal oscurece un poco hacia el borde
-  col += pow(k, 6.0) * 0.18;                      // filo con un poco de luz, sin aro
-  col += smoothstep(0.3, 0.0, length(vP - vec2(-0.38, 0.42))) * 0.22; // reflejo
-  gl_FragColor = vec4(col, 1.0);
+  // Luz: un filo fino y brillante arriba a la izquierda, más tenue abajo a la derecha, y algo de sombra dentro del bisel.
+  float rim = smoothstep(0.9, 0.985, r) * smoothstep(1.0 + aa, 1.0 - aa, r);
+  float key = pow(max(dot(n, normalize(vec2(-1.0, 1.0))), 0.0), 2.0);
+  float back = pow(max(dot(n, normalize(vec2(1.0, -1.0))), 0.0), 3.0);
+  col *= 1.0 - 0.12 * bend * (1.0 - key);
+  col += rim * (0.08 + 0.42 * key + 0.2 * back);
+  col = mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))), col, 1.08); // un pelo más de saturación, como el cristal
+  gl_FragColor = vec4(col, smoothstep(1.0 + aa, 1.0 - aa, r));
 }
 `;
 
 function makeLens(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl', { premultipliedAlpha: false, alpha: true });
   if (!gl) return null;
+  gl.getExtension('OES_standard_derivatives'); // para suavizar el borde
   const shader = (type: number, src: string) => {
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src);
@@ -89,7 +86,6 @@ function makeLens(canvas: HTMLCanvasElement) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   const uCenter = gl.getUniformLocation(prog, 'uCenter');
   const uRadius = gl.getUniformLocation(prog, 'uRadius');
-  const uTime = gl.getUniformLocation(prog, 'uTime');
   const uPx = gl.getUniformLocation(prog, 'uPx');
   const uHalf = gl.getUniformLocation(prog, 'uHalf');
   return {
@@ -102,7 +98,6 @@ function makeLens(canvas: HTMLCanvasElement) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uCenter, cx, cy);
       gl.uniform2f(uRadius, rx, ry);
-      gl.uniform1f(uTime, performance.now() / 1000);
       gl.uniform2f(uPx, w, h);
       gl.uniform1f(uHalf, half);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
