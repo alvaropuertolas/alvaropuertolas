@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { projects, code, type Project } from '@/data/projects';
 import { site } from '@/data/site';
 import T from '@/components/T';
+import ProjectFx from '@/components/ProjectFx';
 
 type Img = Project['images'][number];
 type Block = { kind: 'full' | 'tall' | 'offset'; img: Img } | { kind: 'pair'; imgs: [Img, Img] };
@@ -66,6 +67,7 @@ export default async function ProjectPage(props: PageProps<'/trabajo/[slug]'>) {
 
   return (
     <main id="contenido" className="project">
+      <ProjectFx />
       <header className="project__head">
         <div className="project__bar">
           <Link href="/" className="project__back">
