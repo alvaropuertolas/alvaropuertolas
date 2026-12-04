@@ -6,7 +6,7 @@ const GAP = 16; // px entre puntos de la trama
 const R = 90; // radio de la "mancha" que deja el ratón
 const FADE = 0.975; // cuánto queda de la mancha en cada fotograma
 
-// Trama de puntos detrás del texto: el ratón la entinta al pasar (los puntos crecen) y se seca poco a poco.
+// Trama de puntos detrás de toda la web: el ratón la entinta al pasar (los puntos crecen) y se seca poco a poco.
 export default function DotField() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -64,12 +64,11 @@ export default function DotField() {
         for (let c = 0; c < cols; c++) {
           const i = r * cols + c;
           const v = (ink[i] *= FADE);
-          if (v > 0.003) busy = true;
-          // Trama de base casi invisible; la tinta hace crecer el punto.
-          const size = 0.7 + v * GAP * 0.55;
-          ctx.globalAlpha = 0.14 + v * 0.8;
+          if (v < 0.003) continue; // la trama de base la pinta el CSS: aquí solo los puntos entintados
+          busy = true;
+          ctx.globalAlpha = v * 0.8;
           ctx.beginPath();
-          ctx.arc(c * GAP, r * GAP, size, 0, Math.PI * 2);
+          ctx.arc(c * GAP, r * GAP, 0.7 + v * GAP * 0.55, 0, Math.PI * 2);
           ctx.fill();
         }
       if (busy) raf = requestAnimationFrame(draw); // en reposo no gasta nada

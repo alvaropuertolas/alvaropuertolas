@@ -369,14 +369,16 @@ html[lang='en'] [lang='es'] {
 .prox {
   transition: font-variation-settings 0.25s;
 }
-/* Contacto: trama de puntos que el ratón entinta, detrás del texto */
+/* Trama de puntos de fondo en toda la web (el ratón la entinta, ver DotField) */
 .dot-field {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1; /* detrás de todo el contenido */
   width: 100%;
   height: 100%;
   pointer-events: none;
+  /* los centros de los puntos caen en múltiplos de 16 px, igual que en el canvas */
+  background: radial-gradient(circle, color-mix(in srgb, var(--fg) 13%, transparent) 0.8px, transparent 1.3px) -8px -8px / 16px 16px;
 }
 .about--center .about__intro {
   position: relative;
