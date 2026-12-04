@@ -89,7 +89,8 @@ export default function Work() {
       bend += ((p - lastP) * 60 - bend) * 0.2;
       lastP = p;
       const list = stage.current!.querySelector<HTMLElement>('.reel__list');
-      if (list) list.style.transform = `skewY(${Math.max(-6, Math.min(6, bend * 4))}deg) scaleY(${1 + Math.min(0.12, Math.abs(bend) * 0.05)})`;
+      if (Math.abs(bend) < 0.01) bend = 0; // termina recto del todo
+      if (list) list.style.transform = `skewY(${Math.max(-3, Math.min(3, bend * 1.5))}deg) scaleY(${1 + Math.min(0.06, Math.abs(bend) * 0.02)})`;
 
       const st = stage.current!.style;
       st.setProperty('--left', `${left}px`);
