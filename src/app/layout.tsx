@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import SmoothScroll from '@/components/SmoothScroll';
 import Noise from '@/components/reactbits/Noise';
 import Cursor from '@/components/Cursor';
+import ScrambleLinks from '@/components/ScrambleLinks';
 import { site } from '@/data/site';
 import './globals.css';
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </a>
         <SmoothScroll />
         <Header />
+        <ScrambleLinks />
         {children}
         <Noise fixed opacity={0.07} fps={12} zIndex={60} />
         <Cursor />
