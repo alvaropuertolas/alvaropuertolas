@@ -7,7 +7,7 @@ import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 
 gsap.registerPlugin(DrawSVGPlugin);
 
-const LINKS = '.about__col a, .about__mail'; // el email y los enlaces de los textos (no el índice)
+const LINKS = '.about__col a, .about__mail, .about__index a'; // textos, email e índice de proyectos
 // Trazo algo irregular, como hecho a mano.
 const PATH = 'M2,9 C40,4 80,11 120,7 S200,3 238,8';
 

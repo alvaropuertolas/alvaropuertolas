@@ -508,7 +508,7 @@ html[lang='en'] [lang='es'] {
   text-decoration: none;
 }
 .about__index a:hover {
-  text-decoration: underline;
+  text-decoration: none; /* el subrayado a mano hace de subrayado */
 }
 @media (max-width: 1000px) {
   .about__intro,
