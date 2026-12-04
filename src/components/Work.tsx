@@ -6,6 +6,10 @@ import { useEffect, useRef, useState } from 'react';
 import { projects } from '@/data/projects';
 import { site } from '@/data/site';
 import T from '@/components/T';
+import gsap from 'gsap';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
+
+gsap.registerPlugin(ScrambleTextPlugin);
 
 const n = projects.length;
 let opened = false; // la entrada solo se ve al abrir la web, no al volver al inicio
@@ -24,6 +28,15 @@ export default function Work() {
   const saved = useRef(0); // posición al salir, para volver al mismo proyecto
   const go = useRef<(i: number) => void>(() => {});
   const [active, setActive] = useState(0);
+  const meta = useRef<HTMLDivElement>(null);
+
+  // Al cambiar de proyecto, el contador y el título se revuelven y se recolocan, como las letras de la pastilla.
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    meta.current?.querySelectorAll('span, b').forEach((el) => {
+      gsap.to(el, { duration: 0.45, scrambleText: { text: el.textContent ?? '', chars: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', speed: 1 } });
+    });
+  }, [active]);
 
   useEffect(() => {
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -253,11 +266,11 @@ export default function Work() {
           <span>{current.year}</span>
           <T es={current.type} en={current.en.type} />
         </div>
-        <div className="reel__meta reel__meta--r" aria-hidden="true" key={`r${active}`}>
+        <div className="reel__meta reel__meta--r" aria-hidden="true" key={`r${active}`} ref={meta}>
           <span>
             {pad(active + 1)}/{pad(n)}
           </span>
-          {current.title}
+          <b>{current.title}</b>
         </div>
 
         <p className="corner corner--bl">Portfolio</p>

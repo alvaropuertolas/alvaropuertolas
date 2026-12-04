@@ -257,6 +257,9 @@ html[lang='en'] [lang='es'] {
   display: block;
   color: var(--muted);
 }
+.reel__meta b {
+  font-weight: inherit;
+}
 .reel__meta--l {
   right: calc(100% - var(--left) + 28px);
   text-align: right;
