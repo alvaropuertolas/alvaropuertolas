@@ -685,7 +685,7 @@ html[lang='en'] [lang='es'] {
   inset: 0;
   overflow: hidden;
   background: #fff;
-  filter: contrast(18);
+  filter: contrast(24);
   opacity: 0;
   pointer-events: none;
 }
@@ -694,13 +694,13 @@ html[lang='en'] [lang='es'] {
   position: absolute;
   inset: -6px;
   background: var(--src) center / cover;
-  filter: grayscale(1) blur(2px);
+  filter: grayscale(1) blur(1px);
 }
 .halftone::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, #000 0, #fff 4px) 0 0 / 8px 8px;
+  background: radial-gradient(circle, #000 0, #fff 2.5px) 0 0 / 4px 4px; /* trama fina: más detalle */
   mix-blend-mode: screen;
 }
 .fig__media:hover .halftone {
