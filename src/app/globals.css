@@ -106,7 +106,7 @@ html[lang='en'] [lang='es'] {
 .reel__meta,
 .project__bar,
 .project__meta dt,
-.fig figcaption span,
+.fig figcaption > span:first-child,
 .project__next span {
   font-family: var(--font-label);
   font-variation-settings: var(--wide);
@@ -605,7 +605,7 @@ html[lang='en'] [lang='es'] {
   font-size: 0.875rem;
   color: var(--muted);
 }
-.fig figcaption span {
+.fig figcaption > span:first-child {
   flex: none;
   color: var(--fg);
 }
