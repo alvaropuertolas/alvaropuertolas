@@ -28,6 +28,16 @@ export default function ProjectFx() {
           scrollTrigger: { trigger: img, start: 'top 85%', once: true },
         });
       });
+
+      // Parallax suave: las fotos y la cita se mueven a otra velocidad que el texto.
+      gsap.utils.toArray<HTMLElement>('.fig, .pull').forEach((el) => {
+        const depth = el.classList.contains('pull') ? 90 : 40;
+        gsap.fromTo(
+          el,
+          { y: depth },
+          { y: -depth, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } },
+        );
+      });
     });
     return () => ctx.revert();
   }, []);
