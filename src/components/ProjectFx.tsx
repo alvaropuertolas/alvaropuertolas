@@ -3,8 +3,9 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(SplitText);
+gsap.registerPlugin(SplitText, ScrollTrigger);
 
 // Efectos de la página de proyecto.
 export default function ProjectFx() {
@@ -17,6 +18,16 @@ export default function ProjectFx() {
         const split = SplitText.create(title, { type: 'lines', mask: 'lines' });
         gsap.from(split.lines, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: 0.08, delay: 0.1 });
       }
+
+      // Cada foto se descubre de abajo arriba al llegar a ella, como si se imprimiera.
+      gsap.utils.toArray<HTMLElement>('.fig img').forEach((img) => {
+        gsap.from(img, {
+          clipPath: 'inset(100% 0% 0% 0%)',
+          duration: 1.2,
+          ease: 'power3.inOut',
+          scrollTrigger: { trigger: img, start: 'top 85%', once: true },
+        });
+      });
     });
     return () => ctx.revert();
   }, []);
