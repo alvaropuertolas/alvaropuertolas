@@ -3,8 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { projects } from '@/data/projects';
 
-const GAP = 90; // px que hay que mover el ratón para que salga otra imagen
-const SIZE = 180; // px de ancho de cada miniatura
+const GAP = 70; // px que hay que mover el ratón para que salga otra imagen
+const SIZE = 120; // px de ancho de cada miniatura
 
 // Al mover el ratón, van saliendo portadas de los proyectos detrás del texto y se desvanecen.
 export default function ImageTrail() {
@@ -16,6 +16,7 @@ export default function ImageTrail() {
     // Solo portadas reales: las grises de los proyectos de relleno no aportan nada en el rastro.
     const covers = projects.map((p) => p.images[0].src).filter((src) => !src.src.includes('/gris-'));
     let last = { x: -1e4, y: -1e4 };
+    let prev = { x: 0, y: 0 };
     let i = 0;
     const onMove = (e: PointerEvent) => {
       if (Math.hypot(e.clientX - last.x, e.clientY - last.y) < GAP) return;
@@ -25,7 +26,19 @@ export default function ImageTrail() {
       img.src = c.src;
       img.alt = '';
       img.className = 'trail';
-      Object.assign(img.style, { left: `${e.clientX}px`, top: `${e.clientY}px`, width: `${SIZE}px`, aspectRatio: `${c.width} / ${c.height}` });
+      // Como fotos impresas sueltas: cada una algo girada y empujada en la dirección del movimiento.
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      prev = { x: e.clientX, y: e.clientY };
+      Object.assign(img.style, {
+        left: `${e.clientX}px`,
+        top: `${e.clientY}px`,
+        width: `${SIZE}px`,
+        aspectRatio: `${c.width} / ${c.height}`,
+      });
+      img.style.setProperty('--r', `${(Math.random() - 0.5) * 20}deg`);
+      img.style.setProperty('--dx', `${Math.max(-60, Math.min(60, dx * 0.6))}px`);
+      img.style.setProperty('--dy', `${Math.max(-60, Math.min(60, dy * 0.6))}px`);
       layer.current!.appendChild(img);
       img.addEventListener('animationend', () => img.remove());
     };
