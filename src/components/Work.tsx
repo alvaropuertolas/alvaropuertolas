@@ -38,6 +38,8 @@ export default function Work() {
     let idle = 0;
     let shown = -1;
     let touchY = 0;
+    let lastP = p;
+    let bend = 0;
 
     const layout = () => {
       if (!stage.current) return; // la página ya no está montada (se ha navegado a otra)
@@ -83,6 +85,12 @@ export default function Work() {
         el.style.filter = b.t > 0.99 ? 'none' : `blur(${(1 - b.t) * 6}px) saturate(${0.4 + 0.6 * b.t})`;
       });
 
+      // Se dobla con la velocidad: la columna se inclina y estira un poco al moverse y se endereza al parar.
+      bend += ((p - lastP) * 60 - bend) * 0.2;
+      lastP = p;
+      const list = stage.current!.querySelector<HTMLElement>('.reel__list');
+      if (list) list.style.transform = `skewY(${Math.max(-6, Math.min(6, bend * 4))}deg) scaleY(${1 + Math.min(0.12, Math.abs(bend) * 0.05)})`;
+
       const st = stage.current!.style;
       st.setProperty('--left', `${left}px`);
       st.setProperty('--w', `${boxes[a].w + (boxes[a + 1].w - boxes[a].w) * f}px`);
@@ -109,7 +117,7 @@ export default function Work() {
         if (Math.abs(target - p) < 0.0005) p = target;
       }
       layout();
-      if (p !== target) frame = requestAnimationFrame(tick);
+      if (p !== target || Math.abs(bend) > 0.01) frame = requestAnimationFrame(tick); // sigue hasta enderezarse
     };
     const kick = () => {
       if (!frame) frame = requestAnimationFrame(tick);

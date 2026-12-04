@@ -210,9 +210,12 @@ html[lang='en'] [lang='es'] {
   touch-action: none;
 }
 .reel__list {
+  position: absolute;
+  inset: 0;
   list-style: none;
   margin: 0;
   padding: 0;
+  will-change: transform; /* se dobla con la velocidad del carrusel */
 }
 .reel__item {
   position: absolute;
