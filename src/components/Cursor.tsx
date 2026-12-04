@@ -2,16 +2,112 @@
 
 import { useEffect, useRef } from 'react';
 
-const ZOOM = 2.2;
 const PIECES = '.reel__item img, .fig img';
+const LENS = 80; // px de diámetro de la lupa
 
-// Cursor: un punto que invierte el color; sobre una pieza se vuelve una lupa pequeña.
+// Lente de cristal como la del primer prototipo: abomba el centro, comprime el borde,
+// separa los colores en el filo (aberración cromática) y tiene un brillo de cristal.
+const VERT = `
+attribute vec2 aPos;
+varying vec2 vP;
+void main() { vP = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+const FRAG = `
+precision mediump float;
+uniform sampler2D uTex;
+uniform vec2 uCenter; // punto bajo el cursor, en coordenadas de la imagen (0..1, y hacia abajo)
+uniform vec2 uRadius; // radio de la lupa en coordenadas de la imagen
+uniform float uTime;
+varying vec2 vP;      // -1..1 dentro de la lupa
+
+// Color con la separación de canales del cristal (más fuerte hacia el filo).
+vec3 glass(vec2 uv, vec2 dir, float amount) {
+  return vec3(texture2D(uTex, uv + dir * amount).r, texture2D(uTex, uv).g, texture2D(uTex, uv - dir * amount).b);
+}
+
+void main() {
+  float r = length(vP);
+  if (r > 1.0) discard;
+  float k = 1.0 - sqrt(1.0 - r * r);              // 0 en el centro, 1 en el filo
+  // Distorsión que se mueve despacio, como cristal líquido (más fuerte hacia el borde).
+  vec2 q = vP + vec2(sin(vP.y * 7.0 + uTime * 1.6), cos(vP.x * 7.0 - uTime * 1.3)) * 0.05 * k;
+  vec2 dir = q * (0.42 + 0.4 * k);                // centro ampliado ~2,4x, borde comprimido
+  vec2 base = uCenter + vec2(dir.x, -dir.y) * uRadius;
+  vec2 ca = vec2(q.x, -q.y) * uRadius;
+  float aberr = 0.05 * k * k;
+
+  // Desenfoque de cristal esmerilado: nítido en el centro, cada vez más borroso hacia el filo.
+  float blur = 0.14 * k * k;
+  vec3 col = glass(base, ca, aberr) * 0.2;
+  for (int i = 0; i < 8; i++) {
+    float a = float(i) * 0.785398;
+    vec2 o = vec2(cos(a), sin(a)) * blur * uRadius;
+    col += glass(base + o, ca, aberr) * 0.1;
+  }
+
+  col *= 0.92 + 0.08 * (1.0 - k);                 // el cristal oscurece un poco hacia el borde
+  col += pow(k, 6.0) * 0.18;                      // filo con un poco de luz, sin aro
+  col += smoothstep(0.3, 0.0, length(vP - vec2(-0.38, 0.42))) * 0.22; // reflejo
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+function makeLens(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: false, alpha: true });
+  if (!gl) return null;
+  const shader = (type: number, src: string) => {
+    const s = gl.createShader(type)!;
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  };
+  const prog = gl.createProgram()!;
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  // Imágenes de cualquier tamaño (no potencia de 2): sin mipmaps y sin repetir.
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const uCenter = gl.getUniformLocation(prog, 'uCenter');
+  const uRadius = gl.getUniformLocation(prog, 'uRadius');
+  const uTime = gl.getUniformLocation(prog, 'uTime');
+  return {
+    setImage(img: HTMLImageElement) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    },
+    draw(cx: number, cy: number, rx: number, ry: number) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uCenter, cx, cy);
+      gl.uniform2f(uRadius, rx, ry);
+      gl.uniform1f(uTime, performance.now() / 1000);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    },
+  };
+}
+
+// Cursor: un punto que invierte el color; sobre una pieza se vuelve una lente de cristal.
 export default function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
+  const glass = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const el = ref.current!;
+    const canvas = glass.current!;
+    canvas.width = canvas.height = LENS * Math.min(devicePixelRatio, 2);
+    const lens = makeLens(canvas);
     const root = document.documentElement;
     const ease = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.3;
     let x = 0;
@@ -31,17 +127,15 @@ export default function Cursor() {
       const hit = (under?.closest(PIECES) as HTMLImageElement | null) ?? null;
       if (hit !== img) {
         img = hit;
-        el.style.backgroundImage = img ? `url("${img.currentSrc || img.src}")` : '';
-        el.classList.toggle('is-lens', !!img);
+        if (img && lens) lens.setImage(img);
+        el.classList.toggle('is-lens', !!img && !!lens);
       }
       el.classList.toggle('is-link', !img && !!under?.closest('a, button'));
 
       el.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
-      if (img) {
+      if (img && lens) {
         const r = img.getBoundingClientRect();
-        const half = el.offsetWidth / 2;
-        el.style.backgroundSize = `${r.width * ZOOM}px ${r.height * ZOOM}px`;
-        el.style.backgroundPosition = `${half - (cx - r.left) * ZOOM}px ${half - (cy - r.top) * ZOOM}px`;
+        lens.draw((cx - r.left) / r.width, (cy - r.top) / r.height, LENS / 2 / r.width, LENS / 2 / r.height);
       }
       if (img || Math.abs(x - cx) + Math.abs(y - cy) > 0.1) frame = requestAnimationFrame(render);
     };
@@ -78,5 +172,9 @@ export default function Cursor() {
     };
   }, []);
 
-  return <div ref={ref} className="cursor" aria-hidden="true" />;
+  return (
+    <div ref={ref} className="cursor" aria-hidden="true">
+      <canvas ref={glass} className="cursor__glass" />
+    </div>
+  );
 }
