@@ -319,8 +319,6 @@ export default function Work() {
           <b>{current.title}</b>
         </div>
 
-        <p className="corner corner--bl">Portfolio</p>
-        <p className="corner corner--br">Graphic designer</p>
       </div>
     </section>
   );

@@ -104,7 +104,6 @@ html[lang='en'] [lang='es'] {
 }
 
 /* Etiquetas pequeñas: Archivo expandida en mayúsculas */
-.corner,
 .reel__meta,
 .project__bar,
 .project__meta dt,
@@ -294,20 +293,6 @@ html[lang='en'] [lang='es'] {
     right: var(--gutter);
     text-align: right;
   }
-}
-
-/* Esquinas de abajo: alineadas con el texto de la pastilla */
-.corner {
-  animation: fade-in 0.8s 1.8s var(--ease) backwards;
-  position: absolute;
-  bottom: calc(var(--edge) + 6px);
-  margin: 0;
-}
-.corner--bl {
-  left: calc(var(--edge) + 22px);
-}
-.corner--br {
-  right: calc(var(--edge) + 22px);
 }
 
 /* ---------- Sobre mí: un cartel de texto ---------- */
