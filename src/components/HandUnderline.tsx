@@ -35,6 +35,7 @@ export default function HandUnderline() {
       off.push(() => {
         a.removeEventListener('mouseenter', enter);
         a.removeEventListener('mouseleave', leave);
+        a.querySelector('.hand')?.remove(); // si no, al volver a montar se saltaría este enlace y no reaccionaría
       });
     }
     return () => off.forEach((f) => f());
