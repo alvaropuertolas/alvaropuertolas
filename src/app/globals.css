@@ -58,6 +58,18 @@ body {
 a {
   color: inherit;
 }
+/* Como un auto layout: el texto se adapta a su caja y nunca se sale ni deja palabras sueltas */
+h1,
+h2,
+blockquote,
+.project__dek {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+p {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
 
 img {
   display: block;
@@ -343,6 +355,12 @@ html[lang='en'] [lang='es'] {
 .about__mail {
   overflow-wrap: anywhere;
 }
+/* En Contacto el correo va siempre entero: en pantallas estrechas baja de tamaño hasta caber en una línea */
+.about--center .about__mail {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: min(1em, 6.4vw);
+}
 /* Email de Contacto: aparece tras la frase y engorda letra a letra cerca del cursor */
 .about__mail-text {
   animation: ink 0.7s 0.5s var(--ease) both;
@@ -423,15 +441,10 @@ html[lang='en'] [lang='es'] {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
-  text-align: justify;
-  hyphens: manual;
   text-indent: 2.5em;
 }
 .about__col + .about__col {
   text-indent: 0;
-}
-.about__col:has(a) {
-  text-align: left; /* el email largo abre huecos si se justifica */
 }
 .about__index {
   grid-row: 3;
@@ -719,15 +732,22 @@ html[lang='en'] [lang='es'] {
   margin-left: 34%;
 }
 
-/* Texto a dos columnas */
+/* Texto: una columna; a dos solo en pantallas anchas */
 .project__text {
-  max-width: 1000px;
+  max-width: 62ch;
   margin: clamp(56px, 8vw, 120px) var(--gutter);
-  columns: 2 30ch;
-  column-gap: clamp(24px, 3vw, 56px);
   font-size: 1.0625rem;
   line-height: 1.6;
-  text-align: justify;
+}
+@media (min-width: 1100px) {
+  .project__text {
+    max-width: 1000px;
+    columns: 2;
+    column-gap: clamp(32px, 3vw, 56px);
+  }
+  .project__text p {
+    break-inside: avoid; /* cada párrafo entero en su columna, sin cortes a media frase */
+  }
 }
 .project__text p {
   margin: 0 0 1em;
@@ -736,7 +756,7 @@ html[lang='en'] [lang='es'] {
 /* Cita grande entre las imágenes */
 .pull {
   max-width: 20ch;
-  margin: clamp(64px, 9vw, 150px) var(--gutter) 0 calc(var(--gutter) + 25%);
+  margin: clamp(64px, 9vw, 150px) var(--gutter) 0 calc(var(--gutter) + clamp(0%, (100vw - 600px) * 0.5, 25%));
   font-size: clamp(2rem, 5vw, 5.25rem);
   font-weight: 600;
   line-height: 1;
