@@ -107,30 +107,40 @@ export default function Portrait() {
     const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.22, clearcoat: 1 });
     const faceMat = material.clone();
     Object.assign(faceMat, { displacementMap: relief, displacementScale: 0.06, bumpMap: bump, bumpScale: 2, roughnessMap: roughMap, roughness: 1, alphaMap: round, alphaTest: 0.5 });
-    // Canto estriado como el de una moneda de euro: 160 muescas talladas hacia dentro.
+    // Canto y reborde en una sola pieza (perfil girado); las 160 estrías del euro se tallan en ese mismo metal.
     const GROOVES = 160;
     const D = 0.014;
-    const edgeGeo = new THREE.CylinderGeometry(R, R, T, GROOVES * 6, 1, true).rotateX(Math.PI / 2);
-    const pos = edgeGeo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), y = pos.getY(i);
-      const a = Math.atan2(y, x);
-      const r = R - D * THREE.MathUtils.clamp(0.5 - 1.5 * Math.cos(GROOVES * a), 0, 1);
-      pos.setXY(i, Math.cos(a) * r, Math.sin(a) * r);
+    const C = 0.03; // radio de la esquina redondeada
+    const lip = T / 2 + 0.025; // el reborde sobresale por encima de la cara
+    const half: THREE.Vector2[] = [new THREE.Vector2(R - 0.07, T / 2 - 0.01), new THREE.Vector2(R - 0.055, lip)];
+    for (let i = 0; i <= 10; i++) {
+      const t = (Math.PI / 2) * (1 - i / 10);
+      half.push(new THREE.Vector2(R - C + C * Math.cos(t), lip - C + C * Math.sin(t)));
     }
-    edgeGeo.computeVertexNormals();
-    const rimGeo = new THREE.TorusGeometry(R - D - 0.03, 0.03, 20, 160);
+    // De la cara de abajo a la de arriba, pasando por el canto.
+    const profile = [...half.map((v) => new THREE.Vector2(v.x, -v.y)), ...half.reverse()];
+    const bodyGeo = new THREE.LatheGeometry(profile, GROOVES * 6);
+    const pos = bodyGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      const r = Math.hypot(x, z);
+      const a = Math.atan2(z, x);
+      // Solo la parte exterior se estría; en la esquina se va suavizando hasta desaparecer.
+      const w = THREE.MathUtils.smoothstep(r, R - C * 0.6, R);
+      const nr = r - D * w * THREE.MathUtils.clamp(0.5 - 1.5 * Math.cos(GROOVES * a), 0, 1);
+      pos.setX(i, Math.cos(a) * nr);
+      pos.setZ(i, Math.sin(a) * nr);
+    }
+    bodyGeo.rotateX(Math.PI / 2).computeVertexNormals();
     const faceGeo = new THREE.PlaneGeometry(2 * R, 2 * R, 400, 400);
-    const geometries = [edgeGeo, rimGeo, faceGeo];
+    const geometries = [bodyGeo, faceGeo];
     const mark = new THREE.Group();
-    mark.add(new THREE.Mesh(edgeGeo, material));
+    mark.add(new THREE.Mesh(bodyGeo, material));
     for (const side of [1, -1]) {
-      const rim = new THREE.Mesh(rimGeo, material);
-      rim.position.z = (side * T) / 2;
       const face = new THREE.Mesh(faceGeo, faceMat);
       face.position.z = (side * T) / 2 - side * 0.01;
       if (side < 0) face.rotation.y = Math.PI; // la cara de atrás también se ve al derecho
-      mark.add(rim, face);
+      mark.add(face);
     }
     const markH = 2 * R;
     const markW = 2 * R;
