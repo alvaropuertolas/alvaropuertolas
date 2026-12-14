@@ -14,10 +14,10 @@ export default function Header() {
             <span className="reg">®</span>
           </Link>
           <Link href="/sobre-mi">
-            <T es="Sobre mí" en="About" />
+            <T es="Sobre mí" en="About" ca="Sobre mi" />
           </Link>
           <Link href="/contacto">
-            <T es="Contacto" en="Contact" />
+            <T es="Contacto" en="Contact" ca="Contacte" />
           </Link>
         </nav>
       </Glass>

@@ -279,7 +279,7 @@ export default function Work() {
     <section id="trabajo" className="reel">
       <div ref={stage} className="reel__stage">
         <h1 className="sr-only">
-          {site.name}, {site.es.role.toLowerCase()}: trabajo
+          {site.name}: <T es="trabajo" en="work" ca="treball" />
         </h1>
         <ul className="reel__list">
           {slots.map(({ i, k }, s) => {
@@ -310,7 +310,7 @@ export default function Work() {
 
         <div className="reel__meta reel__meta--l" aria-hidden="true" key={`l${active}`}>
           <span>{current.year}</span>
-          <T es={current.type} en={current.en.type} />
+          <T es={current.type} en={current.en.type} ca={current.ca.type} />
         </div>
         <div className="reel__meta reel__meta--r" aria-hidden="true" key={`r${active}`} ref={meta}>
           <span>

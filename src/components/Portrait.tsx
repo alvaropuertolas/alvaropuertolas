@@ -137,6 +137,9 @@ export default function Portrait() {
           <text lang="es">
             <textPath href="#ring">DISEÑADOR GRÁFICO · BARCELONA · DISPONIBLE PARA PROYECTOS ·</textPath>
           </text>
+          <text lang="ca">
+            <textPath href="#ring">DISSENYADOR GRÀFIC · BARCELONA · DISPONIBLE PER A PROJECTES ·</textPath>
+          </text>
           <text lang="en">
             <textPath href="#ring">GRAPHIC DESIGNER · BARCELONA · AVAILABLE FOR PROJECTS ·</textPath>
           </text>

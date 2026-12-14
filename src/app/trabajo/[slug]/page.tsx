@@ -32,7 +32,7 @@ function arrange(imgs: Img[]): Block[] {
   return blocks;
 }
 
-function Figure({ img, en, n, kind, sizes, preload }: { img: Img; en: string; n: number; kind: string; sizes: string; preload?: boolean }) {
+function Figure({ img, en, ca, n, kind, sizes, preload }: { img: Img; en: string; ca: string; n: number; kind: string; sizes: string; preload?: boolean }) {
   return (
     <figure className={`fig fig--${kind}`}>
       <div className="fig__media" style={{ '--src': `url(${img.src.src})` } as CSSProperties}>
@@ -42,7 +42,7 @@ function Figure({ img, en, n, kind, sizes, preload }: { img: Img; en: string; n:
       </div>
       <figcaption>
         <span>Fig. {pad(n)}</span>
-        <T es={img.alt} en={en} />
+        <T es={img.alt} en={en} ca={ca} />
       </figcaption>
     </figure>
   );
@@ -78,46 +78,46 @@ export default async function ProjectPage(props: PageProps<'/trabajo/[slug]'>) {
       <header className="project__head">
         <div className="project__bar">
           <Link href="/" className="project__back">
-            ← <T es="Trabajo" en="Work" />
+            ← <T es="Trabajo" en="Work" ca="Treball" />
           </Link>
           <span>
-            {code(project.type)}
+            <T es={code(project.type)} en={code(project.en.type)} ca={code(project.ca.type)} />
             {pad(index + 1)} / {pad(projects.length)}
           </span>
         </div>
         <h1 className="project__title">{project.title}</h1>
         <p className="project__dek">
-          <T es={project.summary} en={project.en.summary} />
+          <T es={project.summary} en={project.en.summary} ca={project.ca.summary} />
         </p>
         <dl className="project__meta">
           <div>
             <dt>
-              <T es="Tipo" en="Type" />
+              <T es="Tipo" en="Type" ca="Tipus" />
             </dt>
             <dd>
-              <T es={project.type} en={project.en.type} />
+              <T es={project.type} en={project.en.type} ca={project.ca.type} />
             </dd>
           </div>
           <div>
             <dt>
-              <T es="Año" en="Year" />
+              <T es="Año" en="Year" ca="Any" />
             </dt>
             <dd>{project.year}</dd>
           </div>
           {project.format && (
             <div>
               <dt>
-                <T es="Formato" en="Format" />
+                <T es="Formato" en="Format" ca="Format" />
               </dt>
               <dd>
-                <T es={project.format} en={project.en.format ?? project.format} />
+                <T es={project.format} en={project.en.format ?? project.format} ca={project.ca.format ?? project.format} />
               </dd>
             </div>
           )}
           {project.tools && (
             <div>
               <dt>
-                <T es="Herramientas" en="Tools" />
+                <T es="Herramientas" en="Tools" ca="Eines" />
               </dt>
               <dd>{project.tools.join(', ')}</dd>
             </div>
@@ -125,12 +125,12 @@ export default async function ProjectPage(props: PageProps<'/trabajo/[slug]'>) {
         </dl>
       </header>
 
-      <Figure img={cover} en={project.en.alts[0]} n={fig++} kind={portrait(cover) ? 'tall' : 'bleed'} sizes="100vw" preload />
+      <Figure img={cover} en={project.en.alts[0]} ca={project.ca.alts[0]} n={fig++} kind={portrait(cover) ? 'tall' : 'bleed'} sizes="100vw" preload />
 
       <div className="project__text">
         {project.description.map((para, i) => (
           <p key={i}>
-            <T es={para} en={project.en.description[i]} />
+            <T es={para} en={project.en.description[i]} ca={project.ca.description[i]} />
           </p>
         ))}
       </div>
@@ -140,19 +140,19 @@ export default async function ProjectPage(props: PageProps<'/trabajo/[slug]'>) {
           {block.kind === 'pair' ? (
             <div className="pair">
               {block.imgs.map((img) => (
-                <Figure key={fig} img={img} en={project.en.alts[project.images.indexOf(img)]} n={fig++} kind="half" sizes="(max-width: 800px) 100vw, 50vw" />
+                <Figure key={fig} img={img} en={project.en.alts[project.images.indexOf(img)]} ca={project.ca.alts[project.images.indexOf(img)]} n={fig++} kind="half" sizes="(max-width: 800px) 100vw, 50vw" />
               ))}
             </div>
           ) : (
-            <Figure img={block.img} en={project.en.alts[project.images.indexOf(block.img)]} n={fig++} kind={block.kind} sizes={block.kind === 'offset' ? '(max-width: 800px) 100vw, 60vw' : '100vw'} />
+            <Figure img={block.img} en={project.en.alts[project.images.indexOf(block.img)]} ca={project.ca.alts[project.images.indexOf(block.img)]} n={fig++} kind={block.kind} sizes={block.kind === 'offset' ? '(max-width: 800px) 100vw, 60vw' : '100vw'} />
           )}
           {b === 0 && project.quote && <blockquote className="pull">
-              <T es={project.quote} en={project.en.quote ?? project.quote} />
+              <T es={project.quote} en={project.en.quote ?? project.quote} ca={project.ca.quote ?? project.quote} />
             </blockquote>}
         </div>
       ))}
       {gallery.length === 0 && project.quote && <blockquote className="pull">
-              <T es={project.quote} en={project.en.quote ?? project.quote} />
+              <T es={project.quote} en={project.en.quote ?? project.quote} ca={project.ca.quote ?? project.quote} />
             </blockquote>}
 
       {/* Franja con el nombre que se desliza más rápido cuanto más rápido se hace scroll */}
@@ -169,7 +169,7 @@ export default async function ProjectPage(props: PageProps<'/trabajo/[slug]'>) {
 
       <Link href={`/trabajo/${next.slug}`} className="project__next">
         <span>
-          <T es="Siguiente" en="Next" /> — {code(next.type)}
+          <T es="Siguiente" en="Next" ca="Següent" /> — <T es={code(next.type)} en={code(next.en.type)} ca={code(next.ca.type)} />
           {pad(((index + 1) % projects.length) + 1)}
         </span>
         <strong>{next.title}</strong>

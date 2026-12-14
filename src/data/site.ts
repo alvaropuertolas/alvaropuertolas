@@ -9,6 +9,12 @@ export const site = {
       'Formado en Diseño en Elisava, Barcelona. Abordo cada proyecto desde cero, sin ceñirme a una disciplina, buscando la forma que mejor le corresponde.',
     offer: 'Disponible para nuevos proyectos y colaboraciones. Para cualquier propuesta, escríbeme a',
   },
+  ca: {
+    role: 'Dissenyador gràfic',
+    about:
+      "Vaig estudiar Disseny a Elisava, Barcelona. Abordo cada projecte des de zero, sense cenyir-me a una disciplina, buscant la forma que millor li correspon.",
+    offer: 'Disponible per a nous projectes i col·laboracions. Per a qualsevol proposta, escriu-me a',
+  },
   en: {
     role: 'Graphic designer',
     about:

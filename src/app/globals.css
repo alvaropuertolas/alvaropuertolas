@@ -65,6 +65,7 @@ blockquote,
 .project__dek {
   text-wrap: balance;
   overflow-wrap: break-word;
+  hyphens: auto; /* si una palabra no cabe, se parte con guion y no a lo bruto */
 }
 p {
   text-wrap: pretty;
@@ -88,8 +89,9 @@ img {
 }
 
 /* Idioma: el script del layout pone <html lang>; se esconde el texto de la otra lengua */
-html[lang='es'] [lang='en'],
-html[lang='en'] [lang='es'] {
+html:not([lang='es']) [lang='es'],
+html:not([lang='en']) [lang='en'],
+html:not([lang='ca']) [lang='ca'] {
   display: none !important;
 }
 
@@ -159,6 +161,7 @@ html[lang='en'] [lang='es'] {
   text-decoration: none;
   opacity: 0.75;
   transition: opacity 0.2s;
+  white-space: nowrap;
 }
 .site-header__nav a * {
   pointer-events: none; /* el clic siempre cae en el enlace, aunque sus letras se estén reescribiendo */
