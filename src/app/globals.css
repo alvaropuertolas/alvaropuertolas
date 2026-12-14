@@ -64,8 +64,9 @@ h2,
 blockquote,
 .project__dek {
   text-wrap: balance;
-  overflow-wrap: break-word;
-  hyphens: auto; /* si una palabra no cabe, se parte con guion y no a lo bruto */
+  overflow-wrap: break-word; /* solo se parte una palabra si no cabe entera en la línea */
+  /* Sin guiones automáticos: Safari, al equilibrar líneas, partía palabras que sí cabían («Escrí-beme») */
+  hyphens: manual;
 }
 p {
   text-wrap: pretty;
