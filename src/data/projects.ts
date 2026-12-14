@@ -143,23 +143,22 @@ export const projects: Project[] = [
     ],
   },
 
-  // Textos genéricos de momento: pendientes de pulir.
   {
     slug: 'men',
     title: 'MEN',
     type: 'Revista',
     year: 2026,
-    summary: 'Diseño editorial de la revista MEN: portada, retícula e interiores.',
+    summary: 'Revista inventada sobre el ramen: cabecera, portada y páginas interiores.',
     description: [
-      'Proyecto de diseño editorial: identidad de la cabecera, portada y maquetación de las páginas interiores.',
-      'Texto pendiente de completar.',
+      'El encargo era crear desde cero una revista sobre comida. MEN se centra en el ramen, y de ahí el nombre: la palabra japonesa para los fideos.',
+      'Las páginas hablan de cultura, lugares y gente alrededor del plato, con un lenguaje editorial que prioriza el ritmo visual: fotos en blanco y negro, titulares en azul y cortes de retícula que no siguen una regla fija.',
     ],
     en: {
       "type": "Magazine",
-      "summary": "Editorial design for MEN magazine: cover, grid and inside pages.",
+      "summary": "An invented magazine about ramen: masthead, cover and inside pages.",
       "description": [
-        "Editorial design project: masthead identity, cover and layout of the inside pages.",
-        "Text to be completed."
+        "The brief was to create a food magazine from scratch. MEN is about ramen, hence the name: the Japanese word for the noodles.",
+        "The pages cover the culture, places and people around the dish, in an editorial language driven by visual rhythm: black-and-white photos, blue headlines and grid breaks that follow no fixed rule."
       ],
       "alts": [
         "Cover",
@@ -178,17 +177,17 @@ export const projects: Project[] = [
     title: 'Darka',
     type: 'Catálogo tipográfico',
     year: 2026,
-    summary: 'Catálogo de muestra para la tipografía Darka.',
+    summary: 'Catálogo tipográfico de Darka, una letra gótica.',
     description: [
-      'Catálogo tipográfico: cubierta, alfabeto completo y ejemplos de la letra en uso.',
-      'Texto pendiente de completar.',
+      'El encargo era un catálogo tipográfico de la letra que cada uno eligiera. Escogí Darka, una gótica, y dejé que su carácter marcara todo el catálogo.',
+      'Papel crema, rojo y negro, ornamentos y capitulares: la composición toma el tono de los libros manuscritos para enseñar la letra en su propio contexto, del alfabeto completo a textos en uso.',
     ],
     en: {
       "type": "Type specimen",
-      "summary": "Specimen for the Darka typeface.",
+      "summary": "Type specimen for Darka, a blackletter typeface.",
       "description": [
-        "Type specimen: cover, full alphabet and examples of the typeface in use.",
-        "Text to be completed."
+        "The brief was a specimen for a typeface of our choice. I chose Darka, a blackletter, and let its character shape the whole specimen.",
+        "Cream paper, red and black, ornaments and initials: the layout borrows the tone of manuscript books to show the typeface in its own context, from the full alphabet to text in use."
       ],
       "alts": [
         "Specimen cover",
@@ -207,17 +206,17 @@ export const projects: Project[] = [
     title: 'Mercat de les Flors',
     type: 'Imagen de marca',
     year: 2026,
-    summary: 'Imagen de marca para el Mercat de les Flors: carteles y aplicaciones.',
+    summary: 'Propuesta de rebranding para el Mercat de les Flors, teatro de danza de Barcelona. Proyecto en grupo.',
     description: [
-      'Proyecto de identidad: sistema gráfico y su aplicación en carteles y soportes impresos.',
-      'Texto pendiente de completar.',
+      'Trabajo en grupo para replantear la identidad del teatro: un sistema de carteles con tipografía grande, el nombre del espectáculo como titular y una imagen distinta para cada pieza.',
+      'Las imágenes salen de escaneos de flores reales, editadas después para alterar su color. Cada cartel tiene su propia gama, pero todos comparten retícula y marca.',
     ],
     en: {
       "type": "Brand identity",
-      "summary": "Brand identity for the Mercat de les Flors: posters and applications.",
+      "summary": "Rebranding proposal for the Mercat de les Flors, a dance theatre in Barcelona. Group project.",
       "description": [
-        "Identity project: graphic system and its application on posters and printed matter.",
-        "Text to be completed."
+        "A group project to rethink the theatre's identity: a poster system with large type, the show's name as the headline and a different image for each piece.",
+        "The images come from scans of real flowers, edited afterwards to shift their colour. Each poster has its own palette, but all share the same grid and mark."
       ],
       "alts": [
         "Poster on the wall",
@@ -238,18 +237,22 @@ export const projects: Project[] = [
     title: 'Reinamora',
     type: 'Etiqueta de vino',
     year: 2026,
-    summary: 'Etiqueta para Reinamora, vino de la D.O. Priorat.',
+    format: 'Risografía y polvo de embossing',
+    summary: 'Etiqueta para un vino imaginario de la D.O. Priorat, inspirada en la leyenda de la Reina Mora.',
     description: [
-      'Diseño de etiqueta y contraetiqueta para un tinto de la D.O. Priorat.',
-      'Texto pendiente de completar.',
+      'El encargo era la etiqueta de un supuesto vino del Priorat. El nombre viene de la leyenda de la Reina Mora, que saltó a caballo desde el castillo de Siurana.',
+      'La etiqueta lleva un grabado del castillo, y el nombre está impreso en risografía y cubierto con polvo de embossing que, al calentarse, queda brillante y en relieve.',
     ],
+    quote: '«Saltó a caballo desde el castillo de Siurana»',
     en: {
       "type": "Wine label",
-      "summary": "Label for Reinamora, a D.O. Priorat wine.",
+      "format": "Risograph and embossing powder",
+      "summary": "Label for an imaginary D.O. Priorat wine, inspired by the legend of the Moorish Queen.",
       "description": [
-        "Label and back label design for a D.O. Priorat red.",
-        "Text to be completed."
+        "The brief was a label for a supposed Priorat wine. The name comes from the legend of the Reina Mora, the Moorish Queen who leapt on horseback from Siurana castle.",
+        "The label carries an engraving of the castle, and the name is risograph-printed and covered with embossing powder that, once heated, turns glossy and raised."
       ],
+      "quote": "“She leapt on horseback from Siurana castle”",
       "alts": [
         "Bottle with the label",
         "Label detail",
