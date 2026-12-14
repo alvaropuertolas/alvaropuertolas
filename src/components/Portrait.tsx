@@ -2,12 +2,10 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { FontLoader } from 'three/addons/loaders/FontLoader.js';
-import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import helvetiker from '@/assets/fonts/helvetiker_bold.typeface.json';
+import coin from '@/assets/coin-relief.png';
 
-// El ® de la marca en 3D, metálico: gira solo, se inclina hacia el ratón y acelera al pasar por encima.
+// Moneda metálica con mi retrato en relieve por las dos caras: gira sola, se inclina hacia el ratón y acelera al pasar por encima.
 export default function Portrait() {
   const box = useRef<HTMLDivElement>(null);
 
@@ -34,23 +32,40 @@ export default function Portrait() {
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 20);
     camera.position.z = 6;
 
-    const font = new FontLoader().parse(helvetiker as never);
-    const geometry = new TextGeometry('®', {
-      font,
-      size: 2,
-      depth: 0.35,
-      curveSegments: 24,
-      bevelEnabled: true,
-      bevelThickness: 0.04,
-      bevelSize: 0.03,
-      bevelSegments: 6,
-    });
-    geometry.center();
-    geometry.computeBoundingBox();
-    const markH = geometry.boundingBox!.max.y - geometry.boundingBox!.min.y;
-    const markW = geometry.boundingBox!.max.x - geometry.boundingBox!.min.x;
-    const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.18, clearcoat: 1 });
-    const mark = new THREE.Mesh(geometry, material);
+    // Moneda: canto metálico con un borde algo levantado y, en las dos caras, el retrato en relieve.
+    const R = 1;
+    const T = 0.12;
+    const relief = new THREE.TextureLoader().load(coin.src);
+    // Recorte circular de las caras (el relieve se calcula sobre una malla cuadrada muy densa).
+    const disc = document.createElement('canvas');
+    disc.width = disc.height = 256;
+    const dctx = disc.getContext('2d')!;
+    dctx.fillStyle = '#000';
+    dctx.fillRect(0, 0, 256, 256);
+    dctx.fillStyle = '#fff';
+    dctx.beginPath();
+    dctx.arc(128, 128, 126, 0, Math.PI * 2);
+    dctx.fill();
+    const round = new THREE.CanvasTexture(disc);
+    const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.22, clearcoat: 1 });
+    const faceMat = material.clone();
+    Object.assign(faceMat, { displacementMap: relief, displacementScale: 0.06, bumpMap: relief, bumpScale: 2, alphaMap: round, alphaTest: 0.5 });
+    const edgeGeo = new THREE.CylinderGeometry(R, R, T, 160, 1, true).rotateX(Math.PI / 2);
+    const rimGeo = new THREE.TorusGeometry(R - 0.035, 0.035, 20, 160);
+    const faceGeo = new THREE.PlaneGeometry(2 * R, 2 * R, 400, 400);
+    const geometries = [edgeGeo, rimGeo, faceGeo];
+    const mark = new THREE.Group();
+    mark.add(new THREE.Mesh(edgeGeo, material));
+    for (const side of [1, -1]) {
+      const rim = new THREE.Mesh(rimGeo, material);
+      rim.position.z = (side * T) / 2;
+      const face = new THREE.Mesh(faceGeo, faceMat);
+      face.position.z = (side * T) / 2 - side * 0.01;
+      if (side < 0) face.rotation.y = Math.PI; // la cara de atrás también se ve al derecho
+      mark.add(rim, face);
+    }
+    const markH = 2 * R;
+    const markW = 2 * R;
     scene.add(mark);
     // Una luz que sigue al ratón por toda la página: el reflejo del metal se mueve como si lo iluminaras.
     const lamp = new THREE.PointLight(0xffffff, 0, 0, 1.4);
@@ -117,8 +132,11 @@ export default function Portrait() {
       el.removeEventListener('pointermove', onMove);
       removeEventListener('pointermove', onPage);
       el.removeEventListener('pointerleave', onLeave);
-      geometry.dispose();
+      geometries.forEach((g) => g.dispose());
       material.dispose();
+      faceMat.dispose();
+      relief.dispose();
+      round.dispose();
       env.dispose();
       pmrem.dispose();
       renderer.dispose();
