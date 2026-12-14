@@ -25,6 +25,8 @@ import reinamora3 from '@/assets/trabajo/reinamora-3.jpg';
 // Cada proyecto genera su página en /trabajo/<slug>.
 // Imágenes: guárdalas en src/assets/trabajo/, impórtalas arriba y añádelas a `images`.
 // La primera imagen es la portada; el resto sale en la página del proyecto con su pie (el texto `alt`).
+type Lang = { type: string; summary: string; description: string[]; quote?: string; format?: string; alts: string[] };
+
 export type Project = {
   slug: string;
   title: string;
@@ -36,8 +38,9 @@ export type Project = {
   format?: string;
   tools?: string[];
   images: { src: StaticImageData; alt: string }[];
-  // Inglés: mismos campos de texto; `alts` son los pies de foto en el mismo orden que `images`.
-  en: { type: string; summary: string; description: string[]; quote?: string; format?: string; alts: string[] };
+  // Inglés y catalán: mismos campos de texto; `alts` son los pies de foto en el mismo orden que `images`.
+  en: Lang;
+  ca: Lang;
 };
 
 // Código corto del tipo: dos letras si es una palabra (CA. de Cartel), iniciales si son varias (EV. de Etiqueta de vino).
@@ -52,7 +55,7 @@ export const projects: Project[] = [
     slug: 'a-alcoi',
     title: 'A Alcoi',
     type: 'Vinilo',
-    year: 2026,
+    year: 2025,
     format: 'LP 12"',
     summary: 'Rediseño del vinilo A Alcoi, de Ovidi Montllor: funda, encarte y galleta.',
     description: [
@@ -73,6 +76,21 @@ export const projects: Project[] = [
         "Sleeve, insert and translucent red disc on a wooden floor",
         "The cover, with the road showing under the red, in the window light",
         "Detail of the disc and the side 1 label on terrazzo"
+      ]
+    },
+    ca: {
+      "type": "Vinil",
+      "format": "LP 12\"",
+      "summary": "Redisseny del vinil A Alcoi, d'Ovidi Montllor: funda, encart i galeta.",
+      "description": [
+        "L'encàrrec era redissenyar un vinil. Vaig voler que l'edició expliqués la història obrera d'Alcoi, com fa el mateix disc.",
+        "A la funda, una fotografia en blanc i negre d'una carretera de muntanya queda tapada a mitges pel vermell de la impressió.",
+        "L'encart és un paper envellit, amb plecs i taques, que només porta un vers a màquina. El disc, vermell translúcid, deixa veure la galeta amb la llista de cançons de cada cara."
+      ],
+      "alts": [
+        "Funda, encart i disc vermell translúcid sobre un terra de fusta",
+        "La portada, amb la carretera sota el vermell, a la llum de la finestra",
+        "Detall del disc i la galeta de la cara 1 sobre terratzo"
       ]
     },
     images: [
@@ -110,6 +128,21 @@ export const projects: Project[] = [
         "Bathed in orange light, over projected sketches"
       ]
     },
+    ca: {
+      "type": "Cartell",
+      "summary": "Cartell sobre Bleach a partir de la feina de l'estudi japonès Stereotype.",
+      "description": [
+        "L'encàrrec era triar un referent professional. Vaig escollir l'estudi japonès Stereotype, que ha treballat en l'última part de Bleach, i vaig traduir el seu llenguatge a un cartell amb un estil més meu.",
+        "La composició es parteix en dos camps, blau i taronja, amb l'Ichigo a gran escala dibuixat a línia. Una retícula amb creus recorre tot el cartell i ordena vinyetes, títols i blocs de text en japonès.",
+        "Masses a Illustrator, muntatge a InDesign i textures d'impressió a Photoshop. Després, el cartell es va fotografiar amb llum i projeccions al damunt per veure'l fora de la pantalla."
+      ],
+      "alts": [
+        "El cartell sencer",
+        "Penjat a la paret, travessat per la llum de la tarda",
+        "Davant d'una projecció de l'Ichigo Kurosaki a línia",
+        "Banyat en llum taronja, sobre esbossos projectats"
+      ]
+    },
     images: [
       { src: bleach, alt: 'El cartel completo' },
       { src: bleachPared, alt: 'Colgado en la pared, cruzado por la luz de la tarde' },
@@ -142,6 +175,19 @@ export const projects: Project[] = [
         "Inside: aerial image of an explosion under tracing paper, sewn with red thread"
       ]
     },
+    ca: {
+      "type": "Fanzine",
+      "summary": "Fanzine sobre la deshumanització que provoca la imatge de la màquina.",
+      "description": [
+        "Veiem un atac amb dron i no hi donem importància: darrere d'aquella explosió hi pot haver persones morint. Si les veiéssim en primer pla, amb els nostres propis ulls, sí que n'hi donaríem. El fanzine tracta aquesta distància.",
+        "La coberta és de paper vegetal imprès en vermell, amb un avís al lector. A sota, la imatge pixelada d'una explosió queda velada pel paper.",
+        "Enquadernat a mà amb fil vermell. Unes creus vermelles marquen punts sobre la imatge, com en un visor."
+      ],
+      "alts": [
+        "Coberta de paper vegetal amb text vermell, sobre runa",
+        "Interior: imatge aèria d'una explosió sota paper vegetal, cosida amb fil vermell"
+      ]
+    },
     images: [
       { src: witnessCover, alt: 'Cubierta de papel vegetal con texto rojo, sobre escombros' },
       { src: witnessInside, alt: 'Interior: imagen aérea de una explosión bajo papel vegetal, cosida con hilo rojo' },
@@ -152,7 +198,7 @@ export const projects: Project[] = [
     slug: 'men',
     title: 'MEN 麺',
     type: 'Revista',
-    year: 2026,
+    year: 2025,
     summary: 'Revista inventada sobre el ramen: cabecera, portada y páginas interiores.',
     description: [
       'El encargo era crear desde cero una revista sobre comida. MEN se centra en el ramen, y de ahí el nombre: la palabra japonesa para los fideos.',
@@ -171,6 +217,19 @@ export const projects: Project[] = [
         "Cover and inside pages"
       ]
     },
+    ca: {
+      "type": "Revista",
+      "summary": "Revista inventada sobre el ramen: capçalera, portada i pàgines interiors.",
+      "description": [
+        "L'encàrrec era crear des de zero una revista sobre menjar. MEN se centra en el ramen, i d'aquí el nom: la paraula japonesa per als fideus.",
+        "Les pàgines parlen de cultura, llocs i gent al voltant del plat, amb un llenguatge editorial que prioritza el ritme visual: fotos en blanc i negre, titulars en blau i talls de retícula que no segueixen una regla fixa."
+      ],
+      "alts": [
+        "Portada",
+        "Doble pàgina interior",
+        "Portada i interiors"
+      ]
+    },
     images: [
       { src: men1, alt: 'Portada' },
       { src: men2, alt: 'Doble página interior' },
@@ -181,7 +240,7 @@ export const projects: Project[] = [
     slug: 'darka',
     title: 'Darka',
     type: 'Catálogo tipográfico',
-    year: 2026,
+    year: 2025,
     summary: 'Catálogo tipográfico de Darka, una letra gótica.',
     description: [
       'El encargo era un catálogo tipográfico de la letra que cada uno eligiera. Escogí Darka, una gótica, y dejé que su carácter marcara todo el catálogo.',
@@ -198,6 +257,19 @@ export const projects: Project[] = [
         "Specimen cover",
         "Alphabet spread",
         "Typeface in use"
+      ]
+    },
+    ca: {
+      "type": "Catàleg tipogràfic",
+      "summary": "Catàleg tipogràfic de Darka, una lletra gòtica.",
+      "description": [
+        "L'encàrrec era un catàleg tipogràfic de la lletra que cadascú triés. Vaig escollir Darka, una gòtica, i vaig deixar que el seu caràcter marqués tot el catàleg.",
+        "Paper crema, vermell i negre, ornaments i caplletres: la composició pren el to dels llibres manuscrits per ensenyar la lletra en el seu propi context, de l'alfabet complet a textos en ús."
+      ],
+      "alts": [
+        "Coberta del catàleg",
+        "Plec de l'alfabet",
+        "La lletra en ús"
       ]
     },
     images: [
@@ -230,6 +302,20 @@ export const projects: Project[] = [
         "Posters in the street"
       ]
     },
+    ca: {
+      "type": "Identitat de marca",
+      "summary": "Proposta de rebranding per al Mercat de les Flors, teatre de dansa de Barcelona. Projecte en grup.",
+      "description": [
+        "Treball en grup per replantejar la identitat del teatre: un sistema de cartells amb tipografia gran, el nom de l'espectacle com a titular i una imatge diferent per a cada peça.",
+        "Les imatges surten d'escanejos de flors reals, editades després per alterar-ne el color. Cada cartell té la seva gamma, però tots comparteixen retícula i marca."
+      ],
+      "alts": [
+        "Cartell a la paret",
+        "Entrades",
+        "Sèrie de cartells",
+        "Cartells al carrer"
+      ]
+    },
     images: [
       { src: mercat1, alt: 'Cartel en la pared' },
       { src: mercat2, alt: 'Entradas' },
@@ -241,7 +327,7 @@ export const projects: Project[] = [
     slug: 'reinamora',
     title: 'Reinamora',
     type: 'Etiqueta de vino',
-    year: 2026,
+    year: 2025,
     format: 'Risografía y polvo de embossing',
     summary: 'Etiqueta para un vino imaginario de la D.O. Priorat, inspirada en la leyenda de la Reina Mora.',
     description: [
@@ -262,6 +348,21 @@ export const projects: Project[] = [
         "Bottle with the label",
         "Label detail",
         "Back label"
+      ]
+    },
+    ca: {
+      "type": "Etiqueta de vi",
+      "format": "Risografia i pols d'embossing",
+      "summary": "Etiqueta per a un vi imaginari de la D.O. Priorat, inspirada en la llegenda de la Reina Mora.",
+      "description": [
+        "L'encàrrec era l'etiqueta d'un suposat vi del Priorat. El nom ve de la llegenda de la Reina Mora, que va saltar a cavall des del castell de Siurana.",
+        "L'etiqueta porta un gravat del castell, i el nom està imprès en risografia i cobert amb pols d'embossing que, en escalfar-se, queda brillant i en relleu."
+      ],
+      "quote": "«Va saltar a cavall des del castell de Siurana»",
+      "alts": [
+        "Ampolla amb l'etiqueta",
+        "Detall de l'etiqueta",
+        "Contraetiqueta"
       ]
     },
     images: [
