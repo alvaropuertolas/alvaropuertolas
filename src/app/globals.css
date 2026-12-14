@@ -719,7 +719,7 @@ html[lang='en'] [lang='es'] {
   margin-left: 34%;
 }
 
-/* Texto a dos columnas con capitular */
+/* Texto a dos columnas */
 .project__text {
   max-width: 1000px;
   margin: clamp(56px, 8vw, 120px) var(--gutter);
@@ -731,13 +731,6 @@ html[lang='en'] [lang='es'] {
 }
 .project__text p {
   margin: 0 0 1em;
-}
-.project__text p:first-child::first-letter {
-  float: left;
-  margin: 0.04em 0.08em 0 0;
-  font-size: 4.6em;
-  font-weight: 700;
-  line-height: 0.78;
 }
 
 /* Cita grande entre las imágenes */
