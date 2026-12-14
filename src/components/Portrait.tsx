@@ -183,15 +183,53 @@ export default function Portrait() {
 
     let raf = 0;
     let speed = 0.6;
+    let spinX = 0;
+    // Agarrar la moneda: gira con el dedo o el ratón y, al soltar, sigue con la inercia del lanzamiento.
+    const K = 0.012; // radianes por píxel arrastrado
+    const drag = { on: false, x: 0, y: 0, t: 0, id: 0 };
+    const onDown = (e: PointerEvent) => {
+      Object.assign(drag, { on: true, x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId });
+      el.classList.add('is-grabbing');
+      el.setPointerCapture(e.pointerId);
+    };
+    const onDrag = (e: PointerEvent) => {
+      if (!drag.on || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      const dt = Math.max(0.008, (e.timeStamp - drag.t) / 1000);
+      Object.assign(drag, { x: e.clientX, y: e.clientY, t: e.timeStamp });
+      mark.rotation.y += dx * K;
+      mark.rotation.x += dy * K;
+      speed += ((dx * K) / dt - speed) * 0.5;
+      spinX += ((dy * K) / dt - spinX) * 0.5;
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerId !== drag.id) return;
+      drag.on = false;
+      // Si llevaba un rato quieto antes de soltar, no hay lanzamiento.
+      if (e.timeStamp - drag.t > 80) spinX = speed = 0;
+      el.classList.remove('is-grabbing');
+    };
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointermove', onDrag);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onUp);
     let last = performance.now();
     const start = last;
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!still) {
-        speed += ((mouse.inside ? 2.4 : 0.6) - speed) * 0.05; // acelera al pasar el ratón
+      if (!still && !drag.on) {
+        // Tras un lanzamiento frena poco a poco hasta su giro tranquilo, en el sentido en que la tiraste.
+        const idle = (mouse.inside ? 2.4 : 0.6) * (speed < 0 ? -1 : 1);
+        speed += (idle - speed) * (Math.abs(speed) > 3 ? 0.02 : 0.05);
         mark.rotation.y += speed * dt;
-        mark.rotation.x += ((mouse.inside ? mouse.y * 0.5 : Math.sin(now / 1600) * 0.12) - mark.rotation.x) * 0.06;
+        spinX *= 0.96;
+        mark.rotation.x += spinX * dt;
+        if (Math.abs(spinX) < 0.3) {
+          // Vuelve a quedarse casi de frente por el camino más corto.
+          const x = Math.atan2(Math.sin(mark.rotation.x), Math.cos(mark.rotation.x));
+          mark.rotation.x = x + ((mouse.inside ? THREE.MathUtils.clamp(mouse.y, -1, 1) * 0.5 : Math.sin(now / 1600) * 0.12) - x) * 0.06;
+        }
         // Entrada: crece desde nada con un pequeño rebote.
         const t = Math.min(1, (now - start) / 1200);
         mark.scale.setScalar(1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2);
@@ -210,6 +248,10 @@ export default function Portrait() {
       el.removeEventListener('pointermove', onMove);
       removeEventListener('pointermove', onPage);
       el.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener('pointerdown', onDown);
+      el.removeEventListener('pointermove', onDrag);
+      el.removeEventListener('pointerup', onUp);
+      el.removeEventListener('pointercancel', onUp);
       geometries.forEach((g) => g.dispose());
       material.dispose();
       faceMat.dispose();

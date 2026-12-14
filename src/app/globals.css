@@ -420,6 +420,10 @@ html:not([lang='ca']) [lang='ca'] {
 .portrait__frame {
   position: relative;
   container-type: size;
+  /* La moneda se agarra en horizontal; el scroll vertical del móvil sigue funcionando */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .portrait__ring {
   position: absolute;
