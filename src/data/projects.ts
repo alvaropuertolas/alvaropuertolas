@@ -47,7 +47,6 @@ export function code(type: string) {
   return `${letters.toUpperCase()}.`;
 }
 
-// TODO: revisa años y textos de los proyectos reales; están escritos a partir de las fotos.
 export const projects: Project[] = [
   {
     slug: 'a-alcoi',
@@ -55,16 +54,18 @@ export const projects: Project[] = [
     type: 'Vinilo',
     year: 2026,
     format: 'LP 12"',
-    summary: 'Edición en vinilo de A Alcoi, de Ovidi Montllor: funda, encarte y galleta.',
+    summary: 'Rediseño del vinilo A Alcoi, de Ovidi Montllor: funda, encarte y galleta.',
     description: [
+      'El encargo era rediseñar un vinilo. Quise que la edición contara la historia obrera de Alcoi, como hace el propio disco.',
       'En la funda, una fotografía en blanco y negro de una carretera de montaña queda tapada a medias por el rojo de impresión.',
       'El encarte es un papel envejecido, con pliegues y manchas, que solo lleva un verso a máquina. El disco, rojo translúcido, deja ver la galleta con el listado de canciones de cada cara.',
     ],
     quote: '«Té costeres i ponts, música de telers»',
     en: {
       "type": "Vinyl",
-      "summary": "Vinyl edition of A Alcoi, by Ovidi Montllor: sleeve, insert and label.",
+      "summary": "Redesign of the A Alcoi vinyl, by Ovidi Montllor: sleeve, insert and label.",
       "description": [
+        "The brief was to redesign a vinyl record. I wanted the edition to tell the working-class history of Alcoi, as the album itself does.",
         "On the sleeve, a black-and-white photograph of a mountain road is half covered by the red of the print.",
         "The insert is aged paper, folded and stained, carrying a single typewritten verse. The translucent red disc shows the label with the track list for each side."
       ],
@@ -87,16 +88,18 @@ export const projects: Project[] = [
     year: 2026,
     format: '61 × 91,5 cm',
     tools: ['Illustrator', 'InDesign', 'Photoshop'],
-    summary: 'Cartel personal sobre Bleach: Ichigo a línea entre dos campos de color.',
+    summary: 'Cartel sobre Bleach a partir del trabajo del estudio japonés Stereotype.',
     description: [
+      'El encargo era elegir un referente profesional. Elegí el estudio japonés Stereotype, que ha trabajado en la última parte de Bleach, y traduje su lenguaje a un cartel con un estilo más mío.',
       'La composición se parte en dos campos, azul y naranja, con Ichigo a gran escala dibujado a línea. Una retícula con cruces recorre todo el cartel y ordena viñetas, títulos y bloques de texto en japonés.',
       'Masas en Illustrator, montaje en InDesign y texturas de impresión en Photoshop. Después, el cartel se fotografió con luz y proyecciones encima para verlo fuera de la pantalla.',
     ],
     quote: 'Death & Strawberry',
     en: {
       "type": "Poster",
-      "summary": "Personal poster about Bleach: Ichigo in line art between two fields of colour.",
+      "summary": "A Bleach poster based on the work of the Japanese studio Stereotype.",
       "description": [
+        "The brief was to choose a professional reference. I chose the Japanese studio Stereotype, who worked on the final arc of Bleach, and translated their language into a poster in a style closer to my own.",
         "The composition splits into two fields, blue and orange, with Ichigo drawn large in line art. A grid of crosses runs across the whole poster and orders panels, titles and blocks of Japanese text.",
         "Shapes in Illustrator, layout in InDesign and print textures in Photoshop. Then the poster was photographed with light and projections over it, to see it off the screen."
       ],
@@ -119,16 +122,18 @@ export const projects: Project[] = [
     title: 'Remote witness',
     type: 'Fanzine',
     year: 2026,
-    summary: 'Fanzine sobre mirar la guerra a distancia, a través de la pantalla de un dron.',
+    summary: 'Fanzine sobre la deshumanización que provoca la imagen de la máquina.',
     description: [
+      'Vemos un ataque con dron y no le damos importancia: detrás de esa explosión puede haber personas muriendo. Si las viéramos en primer plano, con nuestros propios ojos, sí se la daríamos. El fanzine trata esa distancia.',
       'La cubierta es de papel vegetal impreso en rojo, con un aviso al lector. Debajo, la imagen pixelada de una explosión queda velada por el papel.',
       'Encuadernado a mano con hilo rojo. Unas cruces rojas marcan puntos sobre la imagen, como en un visor.',
     ],
     quote: '«Do not look away»',
     en: {
       "type": "Fanzine",
-      "summary": "Fanzine about watching war from a distance, through a drone screen.",
+      "summary": "Fanzine about the dehumanisation caused by the machine's image.",
       "description": [
+        "We watch a drone strike and give it little weight: behind that explosion there may be people dying. If we saw them up close, with our own eyes, we would. The fanzine is about that distance.",
         "The cover is tracing paper printed in red, with a warning to the reader. Underneath, the pixelated image of an explosion is veiled by the paper.",
         "Hand-bound with red thread. Red crosses mark points on the image, like a viewfinder."
       ],
@@ -145,7 +150,7 @@ export const projects: Project[] = [
 
   {
     slug: 'men',
-    title: 'MEN',
+    title: 'MEN 麺',
     type: 'Revista',
     year: 2026,
     summary: 'Revista inventada sobre el ramen: cabecera, portada y páginas interiores.',
@@ -220,14 +225,14 @@ export const projects: Project[] = [
       ],
       "alts": [
         "Poster on the wall",
-        "Flyer",
+        "Tickets",
         "Poster series",
         "Posters in the street"
       ]
     },
     images: [
       { src: mercat1, alt: 'Cartel en la pared' },
-      { src: mercat2, alt: 'Flyer' },
+      { src: mercat2, alt: 'Entradas' },
       { src: mercat3, alt: 'Serie de carteles' },
       { src: mercat4, alt: 'Carteles en la calle' },
     ],
