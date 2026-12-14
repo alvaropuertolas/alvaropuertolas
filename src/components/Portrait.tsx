@@ -107,8 +107,19 @@ export default function Portrait() {
     const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.22, clearcoat: 1 });
     const faceMat = material.clone();
     Object.assign(faceMat, { displacementMap: relief, displacementScale: 0.06, bumpMap: bump, bumpScale: 2, roughnessMap: roughMap, roughness: 1, alphaMap: round, alphaTest: 0.5 });
-    const edgeGeo = new THREE.CylinderGeometry(R, R, T, 160, 1, true).rotateX(Math.PI / 2);
-    const rimGeo = new THREE.TorusGeometry(R - 0.035, 0.035, 20, 160);
+    // Canto estriado como el de una moneda de euro: 160 muescas talladas hacia dentro.
+    const GROOVES = 160;
+    const D = 0.014;
+    const edgeGeo = new THREE.CylinderGeometry(R, R, T, GROOVES * 6, 1, true).rotateX(Math.PI / 2);
+    const pos = edgeGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i);
+      const a = Math.atan2(y, x);
+      const r = R - D * THREE.MathUtils.clamp(0.5 - 1.5 * Math.cos(GROOVES * a), 0, 1);
+      pos.setXY(i, Math.cos(a) * r, Math.sin(a) * r);
+    }
+    edgeGeo.computeVertexNormals();
+    const rimGeo = new THREE.TorusGeometry(R - D - 0.03, 0.03, 20, 160);
     const faceGeo = new THREE.PlaneGeometry(2 * R, 2 * R, 400, 400);
     const geometries = [edgeGeo, rimGeo, faceGeo];
     const mark = new THREE.Group();
