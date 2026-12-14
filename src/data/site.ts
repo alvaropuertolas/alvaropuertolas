@@ -1,6 +1,6 @@
 // Edita aquí tus datos. Todo lo que sale en la web sale de este archivo y de projects.ts.
 export const site = {
-  name: 'Álvaro Puértolas',
+  name: 'Álvaro Puertolas',
   brand: 'alvaropuertolas', // sale en la pastilla con ®
   email: 'alvaropuertolas0@gmail.com',
   es: {
