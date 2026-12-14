@@ -6,7 +6,6 @@ import T from '@/components/T';
 import ProximityText from '@/components/ProximityText';
 
 export const metadata: Metadata = {
-  title: `Contacto | ${site.name}`,
   description: `Escríbeme a ${site.email}`,
 };
 

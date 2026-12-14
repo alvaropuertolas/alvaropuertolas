@@ -8,7 +8,6 @@ import Portrait from '@/components/Portrait';
 import { projects, code } from '@/data/projects';
 
 export const metadata: Metadata = {
-  title: `Sobre mí | ${site.name}`,
   description: site.es.about,
 };
 

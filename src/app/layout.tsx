@@ -17,7 +17,7 @@ const bricolage = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], vari
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' });
 
 export const metadata: Metadata = {
-  title: `${site.name} | ${site.es.role}`,
+  title: 'alvaropuertolas®',
   description: site.es.about,
 };
 

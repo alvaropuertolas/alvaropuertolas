@@ -58,7 +58,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<'/trabajo/[slug]'>): Promise<Metadata> {
   const { slug } = await props.params;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { title: `${project.title} | ${site.name}`, description: project.summary } : {};
+  return project ? { description: project.summary } : {};
 }
 
 export default async function ProjectPage(props: PageProps<'/trabajo/[slug]'>) {
