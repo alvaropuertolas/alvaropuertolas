@@ -59,7 +59,7 @@ export const projects: Project[] = [
     format: 'LP 12"',
     summary: 'Rediseño del vinilo A Alcoi, de Ovidi Montllor: funda, encarte y galleta.',
     description: [
-      'El encargo era rediseñar un vinilo. Quise que la edición contara la historia obrera de Alcoi, como hace el propio disco.',
+      'Un rediseño del vinilo que cuenta la historia obrera de Alcoi, como hace el propio disco.',
       'En la funda, una fotografía en blanco y negro de una carretera de montaña queda tapada a medias por el rojo de impresión.',
       'El encarte es un papel envejecido, con pliegues y manchas, que solo lleva un verso a máquina. El disco, rojo translúcido, deja ver la galleta con el listado de canciones de cada cara.',
     ],
@@ -68,7 +68,7 @@ export const projects: Project[] = [
       "type": "Vinyl",
       "summary": "Redesign of the A Alcoi vinyl, by Ovidi Montllor: sleeve, insert and label.",
       "description": [
-        "The brief was to redesign a vinyl record. I wanted the edition to tell the working-class history of Alcoi, as the album itself does.",
+        "A redesign of the vinyl that tells the working-class history of Alcoi, as the album itself does.",
         "On the sleeve, a black-and-white photograph of a mountain road is half covered by the red of the print.",
         "The insert is aged paper, folded and stained, carrying a single typewritten verse. The translucent red disc shows the label with the track list for each side."
       ],
@@ -83,7 +83,7 @@ export const projects: Project[] = [
       "format": "LP 12\"",
       "summary": "Redisseny del vinil A Alcoi, d'Ovidi Montllor: funda, encart i galeta.",
       "description": [
-        "L'encàrrec era redissenyar un vinil. Vaig voler que l'edició expliqués la història obrera d'Alcoi, com fa el mateix disc.",
+        "Un redisseny del vinil que explica la història obrera d'Alcoi, com fa el mateix disc.",
         "A la funda, una fotografia en blanc i negre d'una carretera de muntanya queda tapada a mitges pel vermell de la impressió.",
         "L'encart és un paper envellit, amb plecs i taques, que només porta un vers a màquina. El disc, vermell translúcid, deixa veure la galeta amb la llista de cançons de cada cara."
       ],
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     tools: ['Illustrator', 'InDesign', 'Photoshop'],
     summary: 'Cartel sobre Bleach a partir del trabajo del estudio japonés Stereotype.',
     description: [
-      'El encargo era elegir un referente profesional. Elegí el estudio japonés Stereotype, que ha trabajado en la última parte de Bleach, y traduje su lenguaje a un cartel con un estilo más mío.',
+      'El punto de partida es el estudio japonés Stereotype, que ha trabajado en la última parte de Bleach. Su lenguaje se traduce aquí a un cartel con un estilo más propio.',
       'La composición se parte en dos campos, azul y naranja, con Ichigo a gran escala dibujado a línea. Una retícula con cruces recorre todo el cartel y ordena viñetas, títulos y bloques de texto en japonés.',
       'Masas en Illustrator, montaje en InDesign y texturas de impresión en Photoshop. Después, el cartel se fotografió con luz y proyecciones encima para verlo fuera de la pantalla.',
     ],
@@ -117,7 +117,7 @@ export const projects: Project[] = [
       "type": "Poster",
       "summary": "A Bleach poster based on the work of the Japanese studio Stereotype.",
       "description": [
-        "The brief was to choose a professional reference. I chose the Japanese studio Stereotype, who worked on the final arc of Bleach, and translated their language into a poster in a style closer to my own.",
+        "The starting point is the Japanese studio Stereotype, who worked on the final arc of Bleach. Their language is translated here into a poster in a style closer to my own.",
         "The composition splits into two fields, blue and orange, with Ichigo drawn large in line art. A grid of crosses runs across the whole poster and orders panels, titles and blocks of Japanese text.",
         "Shapes in Illustrator, layout in InDesign and print textures in Photoshop. Then the poster was photographed with light and projections over it, to see it off the screen."
       ],
@@ -132,7 +132,7 @@ export const projects: Project[] = [
       "type": "Cartell",
       "summary": "Cartell sobre Bleach a partir de la feina de l'estudi japonès Stereotype.",
       "description": [
-        "L'encàrrec era triar un referent professional. Vaig escollir l'estudi japonès Stereotype, que ha treballat en l'última part de Bleach, i vaig traduir el seu llenguatge a un cartell amb un estil més meu.",
+        "El punt de partida és l'estudi japonès Stereotype, que ha treballat en l'última part de Bleach. El seu llenguatge es tradueix aquí a un cartell amb un estil més propi.",
         "La composició es parteix en dos camps, blau i taronja, amb l'Ichigo a gran escala dibuixat a línia. Una retícula amb creus recorre tot el cartell i ordena vinyetes, títols i blocs de text en japonès.",
         "Masses a Illustrator, muntatge a InDesign i textures d'impressió a Photoshop. Després, el cartell es va fotografiar amb llum i projeccions al damunt per veure'l fora de la pantalla."
       ],
@@ -201,14 +201,14 @@ export const projects: Project[] = [
     year: 2025,
     summary: 'Revista inventada sobre el ramen: cabecera, portada y páginas interiores.',
     description: [
-      'El encargo era crear desde cero una revista sobre comida. MEN se centra en el ramen, y de ahí el nombre: la palabra japonesa para los fideos.',
+      'Una revista sobre el ramen creada desde cero. De ahí el nombre: MEN, la palabra japonesa para los fideos.',
       'Las páginas hablan de cultura, lugares y gente alrededor del plato, con un lenguaje editorial que prioriza el ritmo visual: fotos en blanco y negro, titulares en azul y cortes de retícula que no siguen una regla fija.',
     ],
     en: {
       "type": "Magazine",
       "summary": "An invented magazine about ramen: masthead, cover and inside pages.",
       "description": [
-        "The brief was to create a food magazine from scratch. MEN is about ramen, hence the name: the Japanese word for the noodles.",
+        "A magazine about ramen, created from scratch. Hence the name: MEN, the Japanese word for the noodles.",
         "The pages cover the culture, places and people around the dish, in an editorial language driven by visual rhythm: black-and-white photos, blue headlines and grid breaks that follow no fixed rule."
       ],
       "alts": [
@@ -221,7 +221,7 @@ export const projects: Project[] = [
       "type": "Revista",
       "summary": "Revista inventada sobre el ramen: capçalera, portada i pàgines interiors.",
       "description": [
-        "L'encàrrec era crear des de zero una revista sobre menjar. MEN se centra en el ramen, i d'aquí el nom: la paraula japonesa per als fideus.",
+        "Una revista sobre el ramen creada des de zero. D'aquí el nom: MEN, la paraula japonesa per als fideus.",
         "Les pàgines parlen de cultura, llocs i gent al voltant del plat, amb un llenguatge editorial que prioritza el ritme visual: fotos en blanc i negre, titulars en blau i talls de retícula que no segueixen una regla fixa."
       ],
       "alts": [
@@ -243,14 +243,14 @@ export const projects: Project[] = [
     year: 2025,
     summary: 'Catálogo tipográfico de Darka, una letra gótica.',
     description: [
-      'El encargo era un catálogo tipográfico de la letra que cada uno eligiera. Escogí Darka, una gótica, y dejé que su carácter marcara todo el catálogo.',
+      'Un catálogo tipográfico de Darka, una letra gótica, en el que su carácter marca todo el diseño.',
       'Papel crema, rojo y negro, ornamentos y capitulares: la composición toma el tono de los libros manuscritos para enseñar la letra en su propio contexto, del alfabeto completo a textos en uso.',
     ],
     en: {
       "type": "Type specimen",
       "summary": "Type specimen for Darka, a blackletter typeface.",
       "description": [
-        "The brief was a specimen for a typeface of our choice. I chose Darka, a blackletter, and let its character shape the whole specimen.",
+        "A specimen for Darka, a blackletter typeface, whose character shapes the whole design.",
         "Cream paper, red and black, ornaments and initials: the layout borrows the tone of manuscript books to show the typeface in its own context, from the full alphabet to text in use."
       ],
       "alts": [
@@ -263,7 +263,7 @@ export const projects: Project[] = [
       "type": "Catàleg tipogràfic",
       "summary": "Catàleg tipogràfic de Darka, una lletra gòtica.",
       "description": [
-        "L'encàrrec era un catàleg tipogràfic de la lletra que cadascú triés. Vaig escollir Darka, una gòtica, i vaig deixar que el seu caràcter marqués tot el catàleg.",
+        "Un catàleg tipogràfic de Darka, una lletra gòtica, en què el seu caràcter marca tot el disseny.",
         "Paper crema, vermell i negre, ornaments i caplletres: la composició pren el to dels llibres manuscrits per ensenyar la lletra en el seu propi context, de l'alfabet complet a textos en ús."
       ],
       "alts": [
@@ -331,7 +331,7 @@ export const projects: Project[] = [
     format: 'Risografía y polvo de embossing',
     summary: 'Etiqueta para un vino imaginario de la D.O. Priorat, inspirada en la leyenda de la Reina Mora.',
     description: [
-      'El encargo era la etiqueta de un supuesto vino del Priorat. El nombre viene de la leyenda de la Reina Mora, que saltó a caballo desde el castillo de Siurana.',
+      'Etiqueta para un vino imaginario del Priorat. El nombre viene de la leyenda de la Reina Mora, que saltó a caballo desde el castillo de Siurana.',
       'La etiqueta lleva un grabado del castillo, y el nombre está impreso en risografía y cubierto con polvo de embossing que, al calentarse, queda brillante y en relieve.',
     ],
     quote: '«Saltó a caballo desde el castillo de Siurana»',
@@ -340,7 +340,7 @@ export const projects: Project[] = [
       "format": "Risograph and embossing powder",
       "summary": "Label for an imaginary D.O. Priorat wine, inspired by the legend of the Moorish Queen.",
       "description": [
-        "The brief was a label for a supposed Priorat wine. The name comes from the legend of the Reina Mora, the Moorish Queen who leapt on horseback from Siurana castle.",
+        "A label for an imaginary Priorat wine. The name comes from the legend of the Reina Mora, the Moorish Queen who leapt on horseback from Siurana castle.",
         "The label carries an engraving of the castle, and the name is risograph-printed and covered with embossing powder that, once heated, turns glossy and raised."
       ],
       "quote": "“She leapt on horseback from Siurana castle”",
@@ -355,7 +355,7 @@ export const projects: Project[] = [
       "format": "Risografia i pols d'embossing",
       "summary": "Etiqueta per a un vi imaginari de la D.O. Priorat, inspirada en la llegenda de la Reina Mora.",
       "description": [
-        "L'encàrrec era l'etiqueta d'un suposat vi del Priorat. El nom ve de la llegenda de la Reina Mora, que va saltar a cavall des del castell de Siurana.",
+        "Etiqueta per a un vi imaginari del Priorat. El nom ve de la llegenda de la Reina Mora, que va saltar a cavall des del castell de Siurana.",
         "L'etiqueta porta un gravat del castell, i el nom està imprès en risografia i cobert amb pols d'embossing que, en escalfar-se, queda brillant i en relleu."
       ],
       "quote": "«Va saltar a cavall des del castell de Siurana»",
