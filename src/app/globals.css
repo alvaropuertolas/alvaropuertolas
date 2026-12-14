@@ -288,6 +288,9 @@ html[lang='en'] [lang='es'] {
   .reel__meta {
     top: calc(50% + var(--h) / 2 + 16px);
     translate: none;
+    /* cada lado ocupa como mucho media pantalla y salta de línea si no cabe: nunca se pisan */
+    max-width: calc(50% - var(--gutter) - 8px);
+    white-space: normal;
   }
   .reel__meta--l {
     right: auto;
@@ -742,11 +745,18 @@ html[lang='en'] [lang='es'] {
 @media (min-width: 1100px) {
   .project__text {
     max-width: 1000px;
-    columns: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     column-gap: clamp(32px, 3vw, 56px);
+    align-items: start;
   }
+  /* columnas que empiezan a la misma altura: el último párrafo a la derecha, el resto a la izquierda */
   .project__text p {
-    break-inside: avoid; /* cada párrafo entero en su columna, sin cortes a media frase */
+    grid-column: 1;
+  }
+  .project__text p:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 9;
   }
 }
 .project__text p {
