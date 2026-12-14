@@ -35,7 +35,64 @@ export default function Portrait() {
     // Moneda: canto metálico con un borde algo levantado y, en las dos caras, el retrato en relieve.
     const R = 1;
     const T = 0.12;
-    const relief = new THREE.TextureLoader().load(coin.src);
+    // Desgaste de moneda usada: los mismos arañazos hunden el relieve (bump) y matan el brillo (roughness).
+    const S = 1024;
+    const wear = document.createElement('canvas');
+    const rough = document.createElement('canvas');
+    wear.width = wear.height = rough.width = rough.height = S;
+    const wctx = wear.getContext('2d')!;
+    const rctx = rough.getContext('2d')!;
+    const bump = new THREE.CanvasTexture(wear);
+    const roughMap = new THREE.CanvasTexture(rough);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const scratches = Array.from({ length: 260 }, () => {
+      const x = rnd() * S, y = rnd() * S, a = rnd() * Math.PI * 2, len = 15 + rnd() ** 3 * 260;
+      return { x, y, a, len, bend: (rnd() - 0.5) * len * 0.3, w: 0.6 + rnd() * 1.4, k: 0.06 + rnd() * 0.18 };
+    });
+    const paint = (ctx: CanvasRenderingContext2D, color: string) => {
+      ctx.strokeStyle = color;
+      ctx.lineCap = 'round';
+      for (const s of scratches) {
+        const ex = s.x + Math.cos(s.a) * s.len, ey = s.y + Math.sin(s.a) * s.len;
+        ctx.globalAlpha = s.k;
+        ctx.lineWidth = s.w;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.quadraticCurveTo((s.x + ex) / 2 - Math.sin(s.a) * s.bend, (s.y + ey) / 2 + Math.cos(s.a) * s.bend, ex, ey);
+        ctx.stroke();
+      }
+      for (let i = 0; i < 60; i++) {
+        ctx.globalAlpha = 0.1 + rnd() * 0.25;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(rnd() * S, rnd() * S, 1 + rnd() * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    // Brillo base 0.22 con manchas mates de uso; los arañazos, más mates aún.
+    rctx.fillStyle = 'rgb(56,56,56)';
+    rctx.fillRect(0, 0, S, S);
+    for (let i = 0; i < 40; i++) {
+      const x = rnd() * S, y = rnd() * S, r = 60 + rnd() * 200;
+      const g = rctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(120,120,120,0.35)');
+      g.addColorStop(1, 'rgba(120,120,120,0)');
+      rctx.fillStyle = g;
+      rctx.fillRect(0, 0, S, S);
+    }
+    paint(rctx, 'rgb(140,140,140)');
+    const relief = new THREE.TextureLoader().load(coin.src, (t) => {
+      wctx.drawImage(t.image, 0, 0, S, S);
+      // Sube el fondo para que los arañazos también se hundan fuera de la figura.
+      wctx.globalCompositeOperation = 'lighter';
+      wctx.fillStyle = 'rgb(40,40,40)';
+      wctx.fillRect(0, 0, S, S);
+      wctx.globalCompositeOperation = 'source-over';
+      paint(wctx, '#000');
+      bump.needsUpdate = true;
+    });
     // Recorte circular de las caras (el relieve se calcula sobre una malla cuadrada muy densa).
     const disc = document.createElement('canvas');
     disc.width = disc.height = 256;
@@ -49,7 +106,7 @@ export default function Portrait() {
     const round = new THREE.CanvasTexture(disc);
     const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.22, clearcoat: 1 });
     const faceMat = material.clone();
-    Object.assign(faceMat, { displacementMap: relief, displacementScale: 0.06, bumpMap: relief, bumpScale: 2, alphaMap: round, alphaTest: 0.5 });
+    Object.assign(faceMat, { displacementMap: relief, displacementScale: 0.06, bumpMap: bump, bumpScale: 2, roughnessMap: roughMap, roughness: 1, alphaMap: round, alphaTest: 0.5 });
     const edgeGeo = new THREE.CylinderGeometry(R, R, T, 160, 1, true).rotateX(Math.PI / 2);
     const rimGeo = new THREE.TorusGeometry(R - 0.035, 0.035, 20, 160);
     const faceGeo = new THREE.PlaneGeometry(2 * R, 2 * R, 400, 400);
@@ -136,6 +193,8 @@ export default function Portrait() {
       material.dispose();
       faceMat.dispose();
       relief.dispose();
+      bump.dispose();
+      roughMap.dispose();
       round.dispose();
       env.dispose();
       pmrem.dispose();
