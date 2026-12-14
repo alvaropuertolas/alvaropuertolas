@@ -8,12 +8,19 @@ import bleachProyeccion from '@/assets/trabajo/bleach-proyeccion.jpg';
 import bleachNaranja from '@/assets/trabajo/bleach-naranja.jpg';
 import witnessCover from '@/assets/trabajo/remote-witness-cubierta.jpg';
 import witnessInside from '@/assets/trabajo/remote-witness-interior.jpg';
-import grisVertical from '@/assets/trabajo/gris-vertical.jpg';
-import grisA5 from '@/assets/trabajo/gris-a5.jpg';
-import grisHorizontal from '@/assets/trabajo/gris-horizontal.jpg';
-import grisPliego from '@/assets/trabajo/gris-pliego.jpg';
-import grisCuadrado from '@/assets/trabajo/gris-cuadrado.jpg';
-import grisBotella from '@/assets/trabajo/gris-botella.jpg';
+import men1 from '@/assets/trabajo/men-1.jpg';
+import men2 from '@/assets/trabajo/men-2.jpg';
+import men3 from '@/assets/trabajo/men-3.jpg';
+import darka1 from '@/assets/trabajo/darka-1.jpg';
+import darka2 from '@/assets/trabajo/darka-2.jpg';
+import darka3 from '@/assets/trabajo/darka-3.jpg';
+import mercat1 from '@/assets/trabajo/mercat-de-les-flors-1.jpg';
+import mercat2 from '@/assets/trabajo/mercat-de-les-flors-2.jpg';
+import mercat3 from '@/assets/trabajo/mercat-de-les-flors-3.jpg';
+import mercat4 from '@/assets/trabajo/mercat-de-les-flors-4.jpg';
+import reinamora1 from '@/assets/trabajo/reinamora-1.jpg';
+import reinamora2 from '@/assets/trabajo/reinamora-2.jpg';
+import reinamora3 from '@/assets/trabajo/reinamora-3.jpg';
 
 // Cada proyecto genera su página en /trabajo/<slug>.
 // Imágenes: guárdalas en src/assets/trabajo/, impórtalas arriba y añádelas a `images`.
@@ -136,138 +143,123 @@ export const projects: Project[] = [
     ],
   },
 
-  // FALSO: los cuatro proyectos siguientes son de relleno, con imágenes grises. Bórralos cuando tengas los reales.
+  // Textos genéricos de momento: pendientes de pulir.
   {
-    slug: 'ruido-blanco',
-    title: 'Ruido Blanco',
+    slug: 'men',
+    title: 'MEN',
     type: 'Revista',
-    year: 2025,
-    format: '17 × 24 cm, 64 páginas',
-    tools: ['InDesign', 'Photoshop'],
-    summary: 'Revista semestral sobre la escena musical pequeña: salas, sellos y gente que monta conciertos.',
+    year: 2026,
+    summary: 'Diseño editorial de la revista MEN: portada, retícula e interiores.',
     description: [
-      'Cada número se construye sobre una retícula de seis columnas que se rompe en las entrevistas: el texto invade las fotos y los titulares cambian de cuerpo según lo que se grite.',
-      'Impresa a dos tintas sobre papel offset sin estucar, para que las fotos de concierto tengan el grano que tenían en la sala.',
+      'Proyecto de diseño editorial: identidad de la cabecera, portada y maquetación de las páginas interiores.',
+      'Texto pendiente de completar.',
     ],
-    quote: '«Aquí nadie toca para la foto»',
     en: {
       "type": "Magazine",
-      "format": "17 × 24 cm, 64 pages",
-      "summary": "Biannual magazine about the small music scene: venues, labels and people who put on gigs.",
+      "summary": "Editorial design for MEN magazine: cover, grid and inside pages.",
       "description": [
-        "Each issue is built on a six-column grid that breaks in the interviews: text invades the photos and headlines change size with how loud things are said.",
-        "Printed in two inks on uncoated offset paper, so the gig photos keep the grain they had in the room."
+        "Editorial design project: masthead identity, cover and layout of the inside pages.",
+        "Text to be completed."
       ],
-      "quote": "“Nobody here plays for the photo”",
       "alts": [
-        "Cover of issue 2",
-        "Spread of the central interview",
-        "Double page of listings"
+        "Cover",
+        "Inside spread",
+        "Cover and inside pages"
       ]
     },
     images: [
-      { src: grisVertical, alt: 'Portada del número 2' },
-      { src: grisPliego, alt: 'Pliego de la entrevista central' },
-      { src: grisPliego, alt: 'Doble página de agenda' },
+      { src: men1, alt: 'Portada' },
+      { src: men2, alt: 'Doble página interior' },
+      { src: men3, alt: 'Portada e interiores' },
     ],
   },
   {
-    slug: 'lluna-grotesk',
-    title: 'Lluna Grotesk',
+    slug: 'darka',
+    title: 'Darka',
     type: 'Catálogo tipográfico',
-    year: 2025,
-    format: 'A5, 48 páginas',
-    tools: ['InDesign', 'Glyphs'],
-    summary: 'Catálogo de muestra para una grotesca de cuatro pesos, pensada para titulares en prensa.',
+    year: 2026,
+    summary: 'Catálogo de muestra para la tipografía Darka.',
     description: [
-      'El catálogo enseña la letra trabajando: titulares reales, cuerpos pequeños en columnas estrechas y una tabla completa de glifos al final.',
-      'Cada peso tiene su pliego, y los ejemplos van de lo más grande a lo más pequeño, como se lee un periódico.',
+      'Catálogo tipográfico: cubierta, alfabeto completo y ejemplos de la letra en uso.',
+      'Texto pendiente de completar.',
     ],
-    quote: 'Aa Bb Cc 0123',
     en: {
       "type": "Type specimen",
-      "format": "A5, 48 pages",
-      "summary": "Specimen for a four-weight grotesque designed for newspaper headlines.",
+      "summary": "Specimen for the Darka typeface.",
       "description": [
-        "The specimen shows the typeface at work: real headlines, small sizes in narrow columns and a full glyph table at the end.",
-        "Each weight has its own spread, and the examples go from largest to smallest, the way a newspaper is read."
+        "Type specimen: cover, full alphabet and examples of the typeface in use.",
+        "Text to be completed."
       ],
       "alts": [
         "Specimen cover",
-        "Spread of the black weight",
-        "Glyph table"
+        "Alphabet spread",
+        "Typeface in use"
       ]
     },
     images: [
-      { src: grisA5, alt: 'Cubierta del catálogo' },
-      { src: grisPliego, alt: 'Pliego del peso negro' },
-      { src: grisCuadrado, alt: 'Tabla de glifos' },
+      { src: darka1, alt: 'Cubierta del catálogo' },
+      { src: darka2, alt: 'Pliego del alfabeto' },
+      { src: darka3, alt: 'La letra en uso' },
     ],
   },
   {
-    slug: 'forn-de-la-placa',
-    title: 'Forn de la Plaça',
+    slug: 'mercat-de-les-flors',
+    title: 'Mercat de les Flors',
     type: 'Imagen de marca',
-    year: 2024,
-    format: 'Logotipo, papelería y packaging',
-    tools: ['Illustrator'],
-    summary: 'Identidad para un horno de barrio que lleva tres generaciones abriendo a las seis.',
+    year: 2026,
+    summary: 'Imagen de marca para el Mercat de les Flors: carteles y aplicaciones.',
     description: [
-      'El logotipo sale del rótulo pintado a mano que ya tenía la fachada, redibujado para que aguante en una bolsa de papel y en un sello de goma.',
-      'Dos colores, harina y tostado, y un sistema de etiquetas que la familia puede rellenar a mano cada mañana.',
+      'Proyecto de identidad: sistema gráfico y su aplicación en carteles y soportes impresos.',
+      'Texto pendiente de completar.',
     ],
     en: {
       "type": "Brand identity",
-      "format": "Logo, stationery and packaging",
-      "summary": "Identity for a neighbourhood bakery that has opened at six for three generations.",
+      "summary": "Brand identity for the Mercat de les Flors: posters and applications.",
       "description": [
-        "The logo comes from the hand-painted sign already on the façade, redrawn to hold up on a paper bag and a rubber stamp.",
-        "Two colours, flour and toast, and a label system the family can fill in by hand every morning."
+        "Identity project: graphic system and its application on posters and printed matter.",
+        "Text to be completed."
       ],
       "alts": [
-        "Logo on the façade",
-        "Bags and rubber stamp",
-        "Handwritten labels"
+        "Poster on the wall",
+        "Flyer",
+        "Poster series",
+        "Posters in the street"
       ]
     },
     images: [
-      { src: grisHorizontal, alt: 'Logotipo sobre la fachada' },
-      { src: grisCuadrado, alt: 'Bolsas y sello de goma' },
-      { src: grisVertical, alt: 'Etiquetas escritas a mano' },
+      { src: mercat1, alt: 'Cartel en la pared' },
+      { src: mercat2, alt: 'Flyer' },
+      { src: mercat3, alt: 'Serie de carteles' },
+      { src: mercat4, alt: 'Carteles en la calle' },
     ],
   },
   {
-    slug: 'pedra-seca',
-    title: 'Pedra Seca',
+    slug: 'reinamora',
+    title: 'Reinamora',
     type: 'Etiqueta de vino',
-    year: 2024,
-    format: 'Etiqueta 9 × 12 cm',
-    tools: ['Illustrator', 'Photoshop'],
-    summary: 'Etiqueta para un tinto de viñas viejas en bancales de piedra seca.',
+    year: 2026,
+    summary: 'Etiqueta para Reinamora, vino de la D.O. Priorat.',
     description: [
-      'La etiqueta dibuja los muros de piedra del bancal como un mapa de curvas de nivel, con estampación en seco para que se noten con el dedo.',
-      'Papel verjurado y una sola tinta. La añada va escrita a mano en cada botella.',
+      'Diseño de etiqueta y contraetiqueta para un tinto de la D.O. Priorat.',
+      'Texto pendiente de completar.',
     ],
-    quote: '«Se nota con el dedo antes que con la vista»',
     en: {
       "type": "Wine label",
-      "format": "9 × 12 cm label",
-      "summary": "Label for an old-vine red from dry-stone terraces.",
+      "summary": "Label for Reinamora, a D.O. Priorat wine.",
       "description": [
-        "The label draws the stone walls of the terrace like a contour map, blind-embossed so you can feel them with your finger.",
-        "Laid paper and a single ink. The vintage is handwritten on each bottle."
+        "Label and back label design for a D.O. Priorat red.",
+        "Text to be completed."
       ],
-      "quote": "“You feel it with your finger before you see it”",
       "alts": [
         "Bottle with the label",
-        "Detail of the blind embossing",
-        "Labels before applying"
+        "Label detail",
+        "Back label"
       ]
     },
     images: [
-      { src: grisBotella, alt: 'Botella con la etiqueta' },
-      { src: grisHorizontal, alt: 'Detalle de la estampación en seco' },
-      { src: grisCuadrado, alt: 'Etiquetas antes de pegar' },
+      { src: reinamora1, alt: 'Botella con la etiqueta' },
+      { src: reinamora2, alt: 'Detalle de la etiqueta' },
+      { src: reinamora3, alt: 'Contraetiqueta' },
     ],
   },
 ];
